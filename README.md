@@ -11,22 +11,8 @@ This file tells you how to run the code and the tools. Keep it true: when you ad
 
 ## Get the code
 
-One member of the group clones this repo and makes it the group's own, with a new remote on GitLab, GitHub or
-another git host. Create an **empty** project there (no README), then:
-
 ```bash
-git clone https://gitlab.com/mikael-roos/clean-code/yatzy.git yatzy
-cd yatzy
-git remote rename origin upstream
-git remote add origin <the url of your group's empty project>
-git push -u origin main
-```
-
-Give the other members write access to the project: the role *Maintainer* on GitLab, *collaborator* on
-GitHub. They clone the group's repo, not this one:
-
-```bash
-git clone <the url of your group's project> yatzy
+git clone <the url of the project> yatzy
 ```
 
 The group's repo must be readable by the teacher: make it public, or give the teacher access.
