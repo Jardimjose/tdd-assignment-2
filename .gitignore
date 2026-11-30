@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# The virtual environment, created by uv sync
+.venv/
+
+# Tool caches and reports
+.pytest_cache/
+.ruff_cache/
+.complexipy_cache/
+.coverage
+htmlcov/
+
+# Editors and OS
+.idea/
+.DS_Store
+

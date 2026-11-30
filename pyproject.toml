@@ -1,0 +1,74 @@
+[project]
+name = "yatzy"
+version = "0.1.0"
+description = "Yatzy in the terminal: the code base for Assignment 2 in DA214A"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "textual>=6",
+]
+
+[dependency-groups]
+dev = [
+    "complexipy>=4",
+    "poethepoet>=0.37",
+    "pytest>=8.4",
+    "pytest-cov>=7",
+    "pytest-xdist>=3",
+    "radon>=6",
+    "ruff>=0.14",
+]
+
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+yatzy = ["*.tcss"]
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Tasks: uv run poe <task>, or uv run poe to list them.
+
+[tool.poe.tasks]
+play = { cmd = "python -m yatzy", help = "Play the game" }
+test = { cmd = "pytest", help = "Run the tests" }
+coverage = { cmd = "pytest --cov --cov-report=term-missing", help = "Run the tests and show the coverage" }
+lint = { cmd = "ruff check", help = "Find errors and code smells" }
+format = { cmd = "ruff format", help = "Format all the code" }
+format-check = { cmd = "ruff format --check", help = "Check that the code is formatted" }
+fix = { sequence = ["ruff check --fix", "ruff format"], default_item_type = "cmd", help = "Fix what ruff can, then format" }
+check = { sequence = ["lint", "format-check", "test"], help = "Lint, format check and tests: run before you commit" }
+
+[tool.poe.tasks.metrics]
+help = "Measure the code: complexity, maintainability and size"
+sequence = [
+    { cmd = "radon cc --show-complexity --average src" },
+    { cmd = "radon mi --show src" },
+    { cmd = "radon raw --summary src" },
+    { cmd = "complexipy --ignore-complexity src" },   # mark functions above 15, but do not fail
+]
+
+# ---------------------------------------------------------------------------------------------------------------------
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--import-mode=importlib"]
+pythonpath = ["tests"]   # so that the tests can import helper.py
+
+[tool.coverage.run]
+source = ["src"]
+branch = true
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+# pycodestyle, pyflakes, isort, pep8-naming, pyupgrade, bugbear, simplify, complexity (mccabe)
+select = ["E", "W", "F", "I", "N", "UP", "B", "SIM", "C90"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10

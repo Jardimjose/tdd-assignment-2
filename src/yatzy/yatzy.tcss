@@ -1,0 +1,85 @@
+Screen {
+    background: $surface;
+}
+
+#main {
+    height: 1fr;
+    padding: 1 1;
+}
+
+#left {
+    width: 1fr;
+    padding: 0 1 0 0;
+}
+
+#dice {
+    height: 7;
+    align: center middle;
+}
+
+.die {
+    width: 11;
+    height: 6;
+    margin: 0 0 0 1;
+    content-align: center middle;
+}
+
+#info {
+    height: 3;
+    content-align: center middle;
+    text-style: bold;
+    color: $accent;
+    border: round $primary;
+    margin: 1 0 0 0;
+}
+
+#status {
+    height: 3;
+    content-align: center middle;
+    margin: 1 0;
+}
+
+#scorecard {
+    width: 37;
+    height: 1fr;
+    border: round $primary;
+    border-title-color: $accent;
+}
+
+EndScreen {
+    align: center middle;
+    background: $background 70%;
+}
+
+#dialog {
+    width: 52;
+    height: auto;
+    padding: 1 2;
+    border: thick $accent;
+    background: $panel;
+}
+
+#dialog Static {
+    width: 100%;
+    content-align: center middle;
+}
+
+#title {
+    text-style: bold;
+    color: $accent;
+}
+
+#final {
+    text-style: bold;
+    color: $warning;
+    padding: 1 0;
+}
+
+#verdict {
+    padding: 1 0;
+    text-style: italic;
+}
+
+#keys {
+    color: $text-muted;
+}
