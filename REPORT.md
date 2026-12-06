@@ -8,9 +8,10 @@ each phase asks you to note down.
 
 | Member | Part |
 |---|---|
-| *name* | *scoring, game or app* |
-| *name* | |
-| *name* | |
+| *Busisiwe Beatrice Nako* | *scoring, game or app* |
+| *Chrispine Ochieng Otiato* | |
+| *Jose Jardim* | |
+| *Julia Da Silva Xavier*| |
 
 ## What we found
 
