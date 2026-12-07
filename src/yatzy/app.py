@@ -151,7 +151,7 @@ class YatzyApp(App):
             self.msg = "No rolls left: choose a category and press enter."
             self.show()
             return
-        if self.turn > 15: #check that 
+        if self.turn > 15: #check that
             return
         for i in range(5):
             if not self.h[i]:
@@ -200,9 +200,9 @@ class YatzyApp(App):
             p = []
             for v in range(1, 7):
                 if n[v] >= 2:
-                    p.append(v) 
+                    p.append(v)
                 if n[v] >= 4: #bug
-                    p.append(v) 
+                    p.append(v)
             if len(p) >= 2:
                 return p[-1] * 2 + p[-2] * 2
             return 0
@@ -224,7 +224,7 @@ class YatzyApp(App):
             if n[2] == 1 and n[3] == 1 and n[4] == 1 and n[5] == 1 and n[6] == 1:
                 return 20
             return 0
-        elif c == "Full house": 
+        elif c == "Full house":
             if 3 in n and 2 in n or 5 in n: #bug
                 return sum(d)
             return 0
