@@ -19,6 +19,26 @@ def test_start_screen(play):
     assert screen.held == [False, False, False, False, False]  # Tests if no dice is held at start.
 
 
+def test_third_roll_message(play):
+    dice = [3, 1, 6, 2, 2] + [5, 4, 1, 6, 3] + [2, 6, 4, 4, 1]
+    keys = roll() * 3
+    expected_status = "Choose a category and press enter."
+    expected_info = "Round 1 of 15     Rolls ○ ○ ○ "
+    expected_dice = [2, 6, 4, 4, 1]
+    expected_twos = "2"
+    expected_rows = {row: "" for row in ROWS}
+    # Set the Sum and Total values to 0
+    expected_rows["Sum"] = "0"
+    expected_rows["Total"] = "0"
+    screen = play(dice, keys)
+
+    assert screen.status == expected_status  # the message changes after the last roll
+    assert screen.info == expected_info  # still round 1, and all three rolls are used
+    assert screen.dice == expected_dice  # the screen shows the third roll, not an earlier one
+    assert screen.possible["Twos"] == expected_twos  # Possible follows the last roll
+    assert screen.scores == expected_rows  # nothing is scored until a category is chosen
+
+
 def test_a_roll_scored_as_chance(play):
     screen = play([1, 2, 3, 4, 5], roll() + choose("Chance"))
 
