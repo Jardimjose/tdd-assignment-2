@@ -12,7 +12,6 @@ def test_start_screen(play):
     expected_rows["Total"] = "0"
 
     screen = play([], [])
-    print(screen)
     assert "Round 1 of 15" in screen.info
     assert expected_status == screen.status
     assert screen.scores == expected_rows  # test all ROWS at the start of the game.
