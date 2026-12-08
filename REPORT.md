@@ -20,6 +20,52 @@ Phase 1. The code as you got it: the four layers (scoring, dice, state, user int
 one is, the smells you found (by name, with the line), what makes the code hard to test, and
 the bugs you found by playing and by reading.
 -->
+### Phase 1 findings
+
+### 1. The Four Layers in `app.py`
+
+| Layer | Where it lives in `app.py` |
+| :--- | :--- |
+| **Scoring** | `cats` (lines 13–29), `calc` (lines 174–218), bonus/total math in `action_score` (lines 253–263) and `show` (lines 288–308), `old_bonus` (lines 320–324) |
+| **Dice** | `faces` (lines 32–40), dice fields `d`, `h`, `r` in `__init__` (lines 99–101) and `new_game` (lines 136–138), `action_roll` (lines 148–162), `action_hold` (lines 164–172) |
+| **State** | `sc`, `turn`, `msg` in `__init__` (lines 102–104) and `new_game` (lines 139–141), turn tracking and game-over check in `action_score` (lines 244–263) |
+| **User Interface** | `EndScreen` (lines 43–80), `BINDINGS` (lines 87–96), `compose` (lines 106–113), `on_mount` (lines 115–133), `show` (lines 268–318) |
+
+**Where the layers mix:**
+* **`action_score` (lines 220–263):** Reads the currently selected table row from the UI, validates the rolls and continues the turn, calculates points, updates the status text, and triggers the`EndScreen` when the game is over.  These are a combination of state, ui and scoring. 
+* **`show` (lines 268–318):** Renders the 5 dice and table cells in the UI while also summing both upper and total scores as well as checking the 63-point bonus.
+* **`action_roll` & `action_hold` (lines 148–172):** Update the dice and remaining rolls while writing user messages into `self.msg`.
+
+---
+
+### 2. Code Smells
+
+* **Unused method (line 320):** `old_bonus` is never called anywhere in the game, We concluded that it could be left over code that was not removed.
+* **Repeated logic:** Game reset method duplicates `__init__`, and  the bonus total calculation is written twice across the  `action_score` and `show` methods.
+* **Repetitive if/elif branching in calc:** The `calc` repeats almost identical checks for all upper scoring like `"Ones"` through `"Sixes"` and loops across the pair/kind categories.
+* **Overwhelming methods:** `calc`, `action_score`, and `show` each handle too many jobs at the same time. After some digging we also noticed that the use of `# noqa: C901` to suppress complexity warnings.
+* **Unexplained numbers in logic:** Values like `15`, `3`, `63`, `50`, and `17` appear directly in conditions instead of being named constants makng it hard to understand what the values are doing.
+
+---
+
+### 3. Why It Is Hard to Test (and How to Work Around It)
+
+* **UI coupling:** Some of the game actions call `self.query_one(...)` and `self.push_screen(...)` directly, so rules cannot run without the Textual `App` instance and mounted widgets.
+* **Uncontrolled randomness:** `action_roll` calls `random.randint(1, 6)` directly rather than taking a random generator or dice values as input.
+* **Mixed state and text:** Methods store both UI feedback strings in `self.msg` alongside game state which makes it hard and confusing to test.
+
+---
+
+### 4. Bugs Found
+
+* **One pair (`calc`, lines 189–193):** With dice `[2, 2, 6, 6, 1]`, `One pair` gives `4` instead of `12` because the loop counts up (`1` to `6`) and returns the lowest pair first instead of the highest.
+* **Two pairs (`calc`, lines 195–202):** With dice `[4, 4, 4, 4, 2]`, `Two pairs` gives `16` instead of `0` because `if n[v] >= 4` counts four of a kind as two separate pairs.
+* **Full house (`calc`, lines 213–215):** With dice `[5, 5, 5, 5, 5]`, `Full house` gives `25` instead of `0` because `or 5 in n` allows five of a kind to count as a full house.
+* **Upper bonus (`action_score`, line 260 & `show`, line 297):** Reaching an upper score of `63` gives `0` bonus instead of `50` because both checks use `u > 63` instead of `u >= 63` (and `old_bonus` on line 320 is never called).
+* **Quit key on end screen (`EndScreen`, lines 46–50):** Pressing `q` at the end of the game does not quit the app because `EndScreen` defines `Binding("q", "quit", "Quit")` without an `action_quit` method on the screen (and `App` handles quit rather than `EndScreen`).
+* **Unconfirmed reset (`YatzyApp`, lines 94 & 135–143):** Pressing `n` at any point immediately calls `new_game()` and wipes progress without asking for confirmation.
+* **Wrong status message on non-category row (`action_score`, lines 226–229):** Selecting a non-category row such as `Bonus` shows a message telling the player to choose a category even when the game is at the rolling stage.
+
 
 ## How we worked
 
