@@ -19,6 +19,7 @@ def test_start_screen(play):
     assert screen.dice == [0, 0, 0, 0, 0]  # Tests if all dice is not rolled at atart
     assert screen.held == [False, False, False, False, False]  # Tests if no dice is held at start.
 
+
 def test_a_roll_scored_as_chance(play):
     screen = play([1, 2, 3, 4, 5], roll() + choose("Chance"))
 
@@ -49,5 +50,3 @@ def test_bonus_at_exactly_63(play):
 
     assert screen.scores["Sum"] == "63"
     assert screen.scores["Bonus"] == ""  # bonus not awarded
-
-
