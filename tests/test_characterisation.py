@@ -1,7 +1,23 @@
 """Characterisation tests: what the game does today, bugs and all, through its user interface."""
 
-from helper import choose, roll
+from helper import ROWS, choose, roll
 
+
+def test_start_screen(play):
+    expected_status = "Press space to roll the dice."
+
+    expected_rows = {row: "" for row in ROWS}
+    # Set the Sum and Total values to 0
+    expected_rows["Sum"] = "0"
+    expected_rows["Total"] = "0"
+
+    screen = play([], [])
+    print(screen)
+    assert "Round 1 of 15" in screen.info
+    assert expected_status == screen.status
+    assert screen.scores == expected_rows  # test all ROWS at the start of the game.
+    assert screen.dice == [0, 0, 0, 0, 0]  # Tests if all dice is not rolled at atart
+    assert screen.held == [False, False, False, False, False]  # Tests if no dice is held at start.
 
 def test_a_roll_scored_as_chance(play):
     screen = play([1, 2, 3, 4, 5], roll() + choose("Chance"))
@@ -33,3 +49,5 @@ def test_bonus_at_exactly_63(play):
 
     assert screen.scores["Sum"] == "63"
     assert screen.scores["Bonus"] == ""  # bonus not awarded
+
+
