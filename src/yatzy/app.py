@@ -151,7 +151,7 @@ class YatzyApp(App):
             self.msg = "No rolls left: choose a category and press enter."
             self.show()
             return
-        if self.turn > 15: #check that
+        if self.turn > 15:  # check that
             return
         for i in range(5):
             if not self.h[i]:
@@ -201,7 +201,7 @@ class YatzyApp(App):
             for v in range(1, 7):
                 if n[v] >= 2:
                     p.append(v)
-                if n[v] >= 4: #bug
+                if n[v] >= 4:  # bug
                     p.append(v)
             if len(p) >= 2:
                 return p[-1] * 2 + p[-2] * 2
@@ -225,13 +225,13 @@ class YatzyApp(App):
                 return 20
             return 0
         elif c == "Full house":
-            if 3 in n and 2 in n or 5 in n: #bug
+            if 3 in n and 2 in n or 5 in n:  # bug
                 return sum(d)
             return 0
         elif c == "Chance":
             return sum(d)
         elif c == "Yatzy":
-            if 5 in n: #is this bug?
+            if 5 in n:  # is this bug?
                 return 50
             return 0
 
@@ -243,7 +243,7 @@ class YatzyApp(App):
         if row < 6:
             c = cats[row]
         elif row == 6 or row == 7 or row == 17:
-            self.msg = "Choose a category, not a sum." #bug?
+            self.msg = "Choose a category, not a sum."  # bug?
             self.show()
             return
         else:
@@ -268,7 +268,7 @@ class YatzyApp(App):
         self.h = [False, False, False, False, False]
         self.d = [0, 0, 0, 0, 0]
         self.show()
-        if self.turn > 15: # bug?
+        if self.turn > 15:  # bug?
             u = 0
             for x in cats[:6]:
                 u = u + self.sc[x]
@@ -276,7 +276,7 @@ class YatzyApp(App):
             for x in self.sc:
                 tot = tot + self.sc[x]
             # bonus if 63 or more
-            if u > 63:  #bug / state that 63 is the max score to get the bonus
+            if u > 63:  # bug / state that 63 is the max score to get the bonus
                 tot = tot + 50
             self.push_screen(EndScreen(tot, u, u > 63))
 
@@ -341,8 +341,8 @@ class YatzyApp(App):
         self.query_one("#info", Static).update(info)
         self.query_one("#status", Static).update(self.msg)
 
-    def old_bonus(self): #bug?
+    def old_bonus(self):  # bug?
         u = 0
         for c in cats[:6]:
             u = u + self.sc.get(c, 0)
-        return u >= 63 and 50 or 0 #what is the actual return type?
+        return u >= 63 and 50 or 0  # what is the actual return type?
