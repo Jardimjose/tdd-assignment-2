@@ -1,5 +1,7 @@
 # Yatzy
 
+[![CI](https://github.com/Jardimjose/tdd-assignment-2/actions/workflows/ci.yml/badge.svg)](https://github.com/Jardimjose/tdd-assignment-2/actions/workflows/ci.yml)
+
 Yatzy in the terminal, for one player, built with [Textual](https://textual.textualize.io/). It is the code base
 for Assignment 2 in DA214A Methods for Sustainable Programming at Kristianstad University (HKR).
 
