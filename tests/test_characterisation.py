@@ -244,6 +244,18 @@ def test_zero_points_is_a_sacrifice(play):
     assert "Round 2 of 15" in screen.info  # a sacrifice still ends the round
 
 
+def test_sum_row_after_two_upper_categories(play):
+    """The Sum row adds up the upper section and shows how far it is to 63 for the bonus."""
+    dice = [2, 2, 1, 3, 4] + [5, 5, 5, 1, 2]  # round 1: Twos = 4, round 2: Fives = 15
+    keys = roll() + choose("Twos") + roll() + choose("Fives")
+
+    screen = play(dice, keys)
+    assert screen.scores["Sum"] == "19"  # 4 + 15
+    assert screen.possible["Sum"] == "19/63"  # the way to the bonus, in the Possible column
+    assert screen.scores["Bonus"] == ""  # 19 is far from 63, so no bonus yet
+    assert screen.scores["Total"] == "19"  # nothing scored in the lower section yet
+
+
 # This function checks whether the bonus is awarded
 # when the upper section's (ones-sixes) sum accumulates 63 points.
 def test_bonus_at_exactly_63(play):
