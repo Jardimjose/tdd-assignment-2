@@ -113,3 +113,12 @@ def test_hold_before_rolling_is_refused(play):
         False,
         False,
     ]  ##the bool[] to confirm no die is held
+
+
+def test_pressing_a_die_twice_releases_it(play):
+    screen = play([1, 2, 3, 4, 6], roll() + hold(1))
+
+    assert screen.held == [True, False, False, False, False]  # pressing 1 hold the die
+
+    screen_after_one_pass = play([1, 2, 3, 4, 6], roll() + hold(1) + hold(1))  # releases die"
+    assert screen_after_one_pass.held == [False, False, False, False, False]
