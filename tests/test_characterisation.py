@@ -222,6 +222,17 @@ def test_choosing_a_sum_row_is_refused(play, category):
     assert "Round 1 of 15" in screen.info
 
 
+def test_category_used_twice_is_refused(play):
+    """Scoring a category that is already used is refused & the first score is saved."""
+    dice = [1, 2, 3, 4, 5] + [6, 6, 6, 6, 6]  # round 1: Chance = 15, round 2: five sixes
+    keys = roll() + choose("Chance") + roll() + choose("Chance")  # Chance twice
+
+    screen = play(dice, keys)
+    assert screen.status == "Chance is already used. Choose another category."  # refused
+    assert screen.scores["Chance"] == "15"  # the first score is kept and not replaced by the second
+    assert "Round 2 of 15" in screen.info  # a refused move should not start a new round
+
+
 def test_zero_points_is_a_sacrifice(play):
     dice = [1, 2, 3, 4, 5]
     keys = roll() + choose("Sixes")
