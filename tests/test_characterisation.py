@@ -1,6 +1,6 @@
 """Characterisation tests: what the game does today, bugs and all, through its user interface."""
 
-from helper import ROWS, choose, roll
+from helper import ROWS, choose, hold, roll
 
 
 def test_start_screen(play):
@@ -68,13 +68,35 @@ def test_bonus_at_exactly_63(play):
     )
 
     assert screen.scores["Sum"] == "63"
-    assert screen.scores["Bonus"] == ""  # bonus not awarded
+    assert screen.scores["Bonus"] == ""  # Bug: bonus not awarded
 
 
-## this test funtion test the behavior of the 1st round
+def test_new_game_resets_everything(play):
+    screen = play(
+        [3, 2, 3, 4, 1, 4, 4, 3, 4, 1],
+        roll()
+        + choose("Threes")  # register a score
+        + roll()
+        + hold(1, 2, 4)
+        + ["n"],
+    )  # holds some dice and restart the game
+
+    expected_status = "A new game. Press space to roll the dice."
+    expected_rows = {row: "" for row in ROWS}  # empty scorecard rows
+    expected_rows["Sum"] = "0"
+    expected_rows["Total"] = "0"
+    expected_dice = [0, 0, 0, 0, 0]  # expect dice area to be empty
+
+    assert "Round 1 of 15" in screen.info
+    assert "Rolls ● ● ●" in screen.info
+    assert expected_status == screen.status
+    assert screen.scores == expected_rows
+    assert screen.held == [False, False, False, False, False]
+    assert screen.dice == expected_dice
 
 
 def test_first_roll_shows_the_dice(play):
+    """this funtion tests the behavior of the 1st round- rolling, show values, remianing rolls"""
     screen = play([6, 2, 3, 4, 1], roll())
     assert screen.dice == [6, 2, 3, 4, 1]
     assert "● ● ○" in screen.info  # `in`- tests for a substring in a larger string
