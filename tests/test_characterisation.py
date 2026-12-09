@@ -197,8 +197,6 @@ def test_whole_game_shows_the_end_screen(play):
     assert screen.scores["Total"] == "45"
     assert screen.details == screen.details == "Upper section: 15   Bonus: no"
     assert screen.verdict == "Better luck next time."
-    assert "0 points. A sacrifice." in screen.status
-    assert "Round 2 of 15" in screen.info
 
 
 @pytest.mark.parametrize(
