@@ -1,6 +1,13 @@
 """Characterisation tests: what the game does today, bugs and all, through its user interface."""
 
-from helper import choose, empty_scorecard, hold, roll, rolls_three_times
+from helper import (
+    choose,
+    empty_scorecard,
+    hold,
+    roll,
+    roll_hold_reroll_and_score,
+    rolls_three_times,
+)
 
 
 def test_start_screen(play):
@@ -27,7 +34,7 @@ def test_third_roll_message(play):
     assert screen.info == expected_info  # still round 1, and all three rolls are used
     assert screen.dice == expected_dice  # the screen shows the third roll, not an earlier one
     assert screen.possible["Twos"] == expected_twos  # Possible follows the last roll
-    assert screen.scores ==  empty_scorecard() # nothing is scored until a category is chosen
+    assert screen.scores == empty_scorecard()  # nothing is scored until a category is chosen
 
 
 def test_a_roll_scored_as_chance(play):
@@ -104,5 +111,13 @@ def test_hold_before_rolling_is_refused(play):
 
 
 def test_holds_and_dice_reset_after_scoring(play):
-    dice = []
-    keys = 0
+    dice = [1, 3, 5, 6, 2] + [4, 1, 6]
+    dice_to_hold = [2, 5]
+    keys = roll_hold_reroll_and_score(dice_to_hold, "Chance")
+    screen = play(dice, keys)
+
+    assert screen.held == [False, False, False, False, False]
+    assert screen.dice == [0, 0, 0, 0, 0]
+    assert "Round 2 of 15" in screen.info
+    assert "Rolls ● ● ●" in screen.info
+    assert screen.scores["Chance"] == "16"
