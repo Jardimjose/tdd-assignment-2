@@ -175,11 +175,14 @@ def test_hold_after_the_last_roll_is_refused(play):
 
 
 def test_zero_points_is_a_sacrifice(play):
-    dice = [1, 2, 3, 4, 5, 5]
+    dice = [1, 2, 3, 4, 5]
     keys = roll() + choose("Sixes")
     screen = play(dice, keys)
 
     assert screen.scores["Sixes"] == "0"
     assert screen.scores["Total"] == "0"
-    assert "0 points. A sacrifice." in screen.status
-    assert "Round 2 of 15" in screen.info
+    assert screen.status == "Sixes: 0 points. A sacrifice."
+
+
+def test_whole_game_shows_the_end_screen(play):
+    
