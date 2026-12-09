@@ -1,5 +1,7 @@
 """Characterisation tests: what the game does today, bugs and all, through its user interface."""
 
+import pytest
+
 from helper import ROWS, choose, hold, roll
 
 
@@ -116,9 +118,17 @@ def test_hold_before_rolling_is_refused(play):
 
 
 def test_pressing_a_die_twice_releases_it(play):
+    """A held die is released when the player presses its key again."""
     screen = play([1, 2, 3, 4, 6], roll() + hold(1))
-
     assert screen.held == [True, False, False, False, False]  # pressing 1 hold the die
 
     screen_after_one_pass = play([1, 2, 3, 4, 6], roll() + hold(1) + hold(1))  # releases die"
     assert screen_after_one_pass.held == [False, False, False, False, False]
+
+
+@pytest.mark.parametrize("category", ["Sum", "Bonus", "Total"])
+def test_choosing_a_sum_row_is_refused(play, category):
+    """Choosing Sum, Bonus or Total is refused with a message, and the round goes on."""
+    screen = play([1, 1, 1, 1, 5], roll() + choose(category))
+    assert screen.status == "Choose a category, not a sum."
+    assert "Round 1 of 15" in screen.info
