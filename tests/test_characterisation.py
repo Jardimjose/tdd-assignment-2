@@ -83,6 +83,16 @@ def test_hold_after_the_last_roll_is_refused(play):
     assert screen.held == [False, False, False, False, False]  # dice is not held
 
 
+def test_fourth_roll_is_refused(play):
+    """A fourth roll is refused with a message, and the dice from the third roll stay."""
+    dice = [1, 2, 3, 4, 5] + [6, 5, 4, 3, 2] + [2, 2, 3, 3, 4]  # 3 rolls = exactly 15 values
+    keys = rolls_three_times() + roll()  # Try a fourth roll after the three roles.
+
+    screen = play(dice, keys)
+    assert screen.status == "No rolls left: choose a category and press enter."  # refused
+    assert screen.dice == [2, 2, 3, 3, 4]  # The dice from the third roll is unchanged
+
+
 def test_holds_and_dice_reset_after_scoring(play):
     dice = [1, 3, 5, 6, 2] + [4, 1, 6]
     dice_to_hold = [2, 5]
