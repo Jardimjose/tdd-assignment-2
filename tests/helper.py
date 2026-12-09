@@ -125,7 +125,7 @@ async def _drive(keys: list[str]) -> Screen:
                 setattr(screen, key, str(app.screen.query_one(f"#{key}", Static).content))
         return screen
 
+
 def rolls_three_times() -> list[str]:
     """Return the keys that roll the dice three times."""
     return roll() * 3
-
