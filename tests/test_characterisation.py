@@ -140,3 +140,13 @@ def test_choosing_a_sum_row_is_refused(play, category):
     screen = play([1, 1, 1, 1, 5], roll() + choose(category))
     assert screen.status == "Choose a category, not a sum."
     assert "Round 1 of 15" in screen.info
+
+
+def test_hold_after_the_last_roll_is_refused(play):
+    """Die holding disabled after all the three rolls & only a message is shown."""
+    dice = [1, 2, 3, 4, 5] + [6, 5, 4, 3, 2] + [2, 2, 3, 3, 4]  # 5 dice each per roll
+    keys = rolls_three_times() + hold(1)  # Try holding a die after the three rolls are used.
+
+    screen = play(dice, keys)
+    assert screen.status == "No rolls left: choose a category."  # the refusal message is shown
+    assert screen.held == [False, False, False, False, False]  # dice is not held
