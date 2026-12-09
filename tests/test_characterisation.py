@@ -130,3 +130,25 @@ def test_pressing_a_die_twice_releases_it(play):
 
     screen_after_one_pass = play([1, 2, 3, 4, 6], roll() + hold(1) + hold(1))  # releases die"
     assert screen_after_one_pass.held == [False, False, False, False, False]
+
+
+def test_scoring_bf_first_roll_is_refused(play):
+    """This fuction tests if its possible to score before the first roll"""
+    screen = play([], choose("Four of a kind"))
+
+    assert screen.status == "Roll the dice first."
+    assert (
+        screen.scores == empty_scorecard()
+    )  # test all ROWS at the start of the game, even 'four of a kind', needed in this test
+
+
+def test_scoring_bf_roll_in_next_round_is_refused(play):
+    """This fuction tests if its possible to score before rolling the next round"""
+    screen = play([1, 2, 4, 4, 6], roll() + choose("Fours") + choose("Fives"))
+
+    assert "Round 2 of 15" in screen.info
+    assert screen.status == "Roll the dice first."
+    assert screen.scores["Fours"] == "8"
+    assert screen.scores["Fives"] == ""
+    assert screen.scores["Sum"] == "8"
+    assert screen.scores["Total"] == "8"
