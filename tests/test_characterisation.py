@@ -6,6 +6,7 @@ from helper import (
     choose,
     empty_scorecard,
     hold,
+    play_whole_game,
     roll,
     roll_hold_reroll_and_score,
     rolls_three_times,
@@ -185,4 +186,15 @@ def test_zero_points_is_a_sacrifice(play):
 
 
 def test_whole_game_shows_the_end_screen(play):
-    
+    """After the last category is scored, the end screen shows the total, bonus and a verdict."""
+    dice = [1, 2, 3, 4, 5] * 15  # the same roll in all 15 rounds: no pairs, so no known bugs
+    keys = play_whole_game()
+
+    screen = play(dice, keys)
+
+    print(screen)
+    # Upper section 1+2+3+4+5+0 = 15, Small straight 15, Chance 15, the rest 0: 45 in all.
+    assert screen.final == "45"
+    assert screen.scores["Total"] == "45"
+    assert screen.details == screen.details == "Upper section: 15   Bonus: no"
+    assert screen.verdict == "Better luck next time."
