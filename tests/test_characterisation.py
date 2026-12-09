@@ -121,3 +121,12 @@ def test_holds_and_dice_reset_after_scoring(play):
     assert "Round 2 of 15" in screen.info
     assert "Rolls ● ● ●" in screen.info
     assert screen.scores["Chance"] == "16"
+
+
+def test_pressing_a_die_twice_releases_it(play):
+    screen = play([1, 2, 3, 4, 6], roll() + hold(1))
+
+    assert screen.held == [True, False, False, False, False]  # pressing 1 hold the die
+
+    screen_after_one_pass = play([1, 2, 3, 4, 6], roll() + hold(1) + hold(1))  # releases die"
+    assert screen_after_one_pass.held == [False, False, False, False, False]
