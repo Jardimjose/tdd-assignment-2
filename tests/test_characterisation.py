@@ -257,5 +257,6 @@ def test_zero_points_is_a_sacrifice(play):
     ],
 )
 def test_score_of_each_category(play, dice, category, points):
+    """Each category scores the dice as the game does today; known bugs are xfail."""
     screen = play(dice, roll() + choose(category))
     assert screen.scores[category] == str(points)
