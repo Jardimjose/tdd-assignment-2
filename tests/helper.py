@@ -39,6 +39,25 @@ ROWS = [
     "Total",
 ]
 
+# The rows a player can score in, top to bottom: ROWS without Sum, Bonus and Total.
+CATEGORIES = [
+    "Ones",
+    "Twos",
+    "Threes",
+    "Fours",
+    "Fives",
+    "Sixes",
+    "One pair",
+    "Two pairs",
+    "Three of a kind",
+    "Four of a kind",
+    "Small straight",
+    "Large straight",
+    "Full house",
+    "Chance",
+    "Yatzy",
+]
+
 
 def empty_scorecard() -> dict[str, str]:
     """Return the Score column of a scorecard with nothing scored yet."""
@@ -143,3 +162,13 @@ def rolls_three_times() -> list[str]:
 def roll_hold_reroll_and_score(dice_to_hold: list[int], category: str) -> list[str]:
     """Return the keys that roll, hold the given dice, roll again, and score in a category."""
     return roll() + hold(*dice_to_hold) + roll() + choose(category)
+
+
+def play_whole_game() -> list[str]:
+    """Return the keys that play a whole game: one roll and a score in each category, in order."""
+    keys = []
+
+    for category in CATEGORIES:
+        keys += roll() + choose(category)  # += adds the keys one by one, so the list stays flat
+
+    return keys
