@@ -192,9 +192,87 @@ def test_whole_game_shows_the_end_screen(play):
 
     screen = play(dice, keys)
 
-    print(screen)
     # Upper section 1+2+3+4+5+0 = 15, Small straight 15, Chance 15, the rest 0: 45 in all.
     assert screen.final == "45"
     assert screen.scores["Total"] == "45"
     assert screen.details == screen.details == "Upper section: 15   Bonus: no"
     assert screen.verdict == "Better luck next time."
+    assert "0 points. A sacrifice." in screen.status
+    assert "Round 2 of 15" in screen.info
+
+
+@pytest.mark.parametrize(
+    "dice,category,points",
+    [
+        ([1, 1, 2, 4, 6], "Ones", 2),
+        ([2, 4, 2, 4, 6], "Ones", 0),
+        ([2, 2, 2, 2, 3], "Twos", 8),
+        ([4, 3, 3, 1, 3], "Twos", 0),
+        ([4, 3, 3, 1, 3], "Threes", 9),
+        ([2, 5, 5, 5, 4], "Threes", 0),
+        ([4, 4, 4, 4, 6], "Fours", 16),
+        ([2, 2, 2, 2, 3], "Fours", 0),
+        ([2, 5, 5, 5, 3], "Fives", 15),
+        ([2, 4, 6, 6, 1], "Fives", 0),
+        ([2, 3, 6, 6, 1], "Sixes", 12),
+        ([4, 3, 3, 1, 3], "Sixes", 0),
+        ([4, 3, 3, 1, 3], "One pair", 6),
+        ([5, 4, 3, 2, 1], "One pair", 0),
+        pytest.param(
+            [
+                2,
+                2,
+                5,
+                5,
+                1,
+            ],
+            "One pair",
+            10,
+            marks=pytest.mark.xfail(strict=True, reason="returns 4, correct is 10"),
+        ),
+        ([2, 2, 5, 5, 1], "Two pairs", 14),
+        ([1, 1, 2, 4, 6], "Two pairs", 0),
+        ([2, 2, 5, 5, 5], "Two pairs", 14),
+        pytest.param(
+            [
+                5,
+                5,
+                5,
+                5,
+                1,
+            ],
+            "Two pairs",
+            0,
+            marks=pytest.mark.xfail(
+                strict=True, reason="four of a kind counts as two pairs: 20, not 0"
+            ),
+        ),
+        ([2, 5, 5, 5, 3], "Three of a kind", 15),
+        ([2, 3, 6, 6, 1], "Three of a kind", 0),
+        ([4, 4, 4, 4, 5], "Three of a kind", 12),
+        ([4, 4, 4, 4, 5], "Four of a kind", 16),
+        ([2, 3, 6, 6, 1], "Four of a kind", 0),
+        ([3, 3, 3, 3, 3], "Four of a kind", 12),
+        ([5, 4, 3, 2, 1], "Small straight", 15),
+        ([2, 3, 4, 5, 6], "Small straight", 0),
+        ([1, 2, 3, 4, 4], "Small straight", 0),
+        ([2, 3, 4, 5, 6], "Large straight", 20),
+        ([5, 4, 3, 2, 1], "Large straight", 0),
+        ([5, 5, 5, 5, 5], "Yatzy", 50),
+        ([4, 4, 4, 4, 5], "Yatzy", 0),
+        ([1, 1, 1, 1, 1], "Yatzy", 50),
+        ([6, 1, 6, 1, 1], "Full house", 15),
+        ([2, 3, 4, 5, 6], "Full house", 0),
+        pytest.param(
+            [5, 5, 5, 5, 5],
+            "Full house",
+            0,
+            marks=pytest.mark.xfail(strict=True, reason="returns 25, expected 0"),
+        ),
+        ([4, 3, 3, 1, 3], "Chance", 14),
+    ],
+)
+def test_score_of_each_category(play, dice, category, points):
+    """Each category scores the dice as the game does today; known bugs are xfail."""
+    screen = play(dice, roll() + choose(category))
+    assert screen.scores[category] == str(points)
