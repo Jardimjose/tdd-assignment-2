@@ -69,3 +69,12 @@ def test_bonus_at_exactly_63(play):
 
     assert screen.scores["Sum"] == "63"
     assert screen.scores["Bonus"] == ""  # bonus not awarded
+
+
+## this test funtion test the behavior of the 1st round
+
+
+def test_first_roll_shows_the_dice(play):
+    screen = play([6, 2, 3, 4, 1], roll())
+    assert screen.dice == [6, 2, 3, 4, 1]
+    assert "● ● ○" in screen.info  # `in`- tests for a substring in a larger string
