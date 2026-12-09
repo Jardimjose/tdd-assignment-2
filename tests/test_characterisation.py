@@ -100,3 +100,16 @@ def test_first_roll_shows_the_dice(play):
     screen = play([6, 2, 3, 4, 1], roll())
     assert screen.dice == [6, 2, 3, 4, 1]
     assert "● ● ○" in screen.info  # `in`- tests for a substring in a larger string
+
+
+def test_hold_before_rolling_is_refused(play):
+    """Holding a die before the first roll is refused with a message to user."""
+    screen = play([], hold(1))  ##player tries to hold before roll
+    assert screen.status == "Roll the dice first."
+    assert screen.held == [
+        False,
+        False,
+        False,
+        False,
+        False,
+    ]  ##the bool[] to confirm no die is held
