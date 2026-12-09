@@ -39,6 +39,15 @@ ROWS = [
     "Total",
 ]
 
+
+def empty_scorecard() -> dict[str, str]:
+    """Return the Score column of a scorecard with nothing scored yet."""
+    expected_rows = {row: "" for row in ROWS}  # empty scorecard rows
+    expected_rows["Sum"] = "0"
+    expected_rows["Total"] = "0"
+    return expected_rows
+
+
 # The parts of the end screen the helper reads, by id.
 END = ["final", "details", "verdict"]
 
@@ -129,3 +138,8 @@ async def _drive(keys: list[str]) -> Screen:
 def rolls_three_times() -> list[str]:
     """Return the keys that roll the dice three times."""
     return roll() * 3
+
+
+def roll_hold_reroll_and_score(dice_to_hold: list[int], category: str) -> list[str]:
+    """Return the keys that roll, hold the given dice, roll again, and score in a category."""
+    return roll() + hold(*dice_to_hold) + roll() + choose(category)

@@ -2,43 +2,41 @@
 
 import pytest
 
-from helper import ROWS, choose, hold, roll
+from helper import (
+    choose,
+    empty_scorecard,
+    hold,
+    roll,
+    roll_hold_reroll_and_score,
+    rolls_three_times,
+)
 
 
 def test_start_screen(play):
     expected_status = "Press space to roll the dice."
 
-    expected_rows = {row: "" for row in ROWS}
-    # Set the Sum and Total values to 0
-    expected_rows["Sum"] = "0"
-    expected_rows["Total"] = "0"
-
     screen = play([], [])
     assert "Round 1 of 15" in screen.info
     assert expected_status == screen.status
-    assert screen.scores == expected_rows  # test all ROWS at the start of the game.
+    assert screen.scores == empty_scorecard()  # test all ROWS at the start of the game.
     assert screen.dice == [0, 0, 0, 0, 0]  # Tests if all dice is not rolled at atart
     assert screen.held == [False, False, False, False, False]  # Tests if no dice is held at start.
 
 
 def test_third_roll_message(play):
     dice = [3, 1, 6, 2, 2] + [5, 4, 1, 6, 3] + [2, 6, 4, 4, 1]
-    keys = roll() * 3
+    keys = rolls_three_times()
     expected_status = "Choose a category and press enter."
     expected_info = "Round 1 of 15     Rolls ○ ○ ○ "
     expected_dice = [2, 6, 4, 4, 1]
     expected_twos = "2"
-    expected_rows = {row: "" for row in ROWS}
-    # Set the Sum and Total values to 0
-    expected_rows["Sum"] = "0"
-    expected_rows["Total"] = "0"
     screen = play(dice, keys)
 
     assert screen.status == expected_status  # the message changes after the last roll
     assert screen.info == expected_info  # still round 1, and all three rolls are used
     assert screen.dice == expected_dice  # the screen shows the third roll, not an earlier one
     assert screen.possible["Twos"] == expected_twos  # Possible follows the last roll
-    assert screen.scores == expected_rows  # nothing is scored until a category is chosen
+    assert screen.scores == empty_scorecard()  # nothing is scored until a category is chosen
 
 
 def test_a_roll_scored_as_chance(play):
@@ -84,15 +82,12 @@ def test_new_game_resets_everything(play):
     )  # holds some dice and restart the game
 
     expected_status = "A new game. Press space to roll the dice."
-    expected_rows = {row: "" for row in ROWS}  # empty scorecard rows
-    expected_rows["Sum"] = "0"
-    expected_rows["Total"] = "0"
     expected_dice = [0, 0, 0, 0, 0]  # expect dice area to be empty
 
     assert "Round 1 of 15" in screen.info
     assert "Rolls ● ● ●" in screen.info
     assert expected_status == screen.status
-    assert screen.scores == expected_rows
+    assert screen.scores == empty_scorecard()
     assert screen.held == [False, False, False, False, False]
     assert screen.dice == expected_dice
 
@@ -115,6 +110,19 @@ def test_hold_before_rolling_is_refused(play):
         False,
         False,
     ]  ##the bool[] to confirm no die is held
+
+
+def test_holds_and_dice_reset_after_scoring(play):
+    dice = [1, 3, 5, 6, 2] + [4, 1, 6]
+    dice_to_hold = [2, 5]
+    keys = roll_hold_reroll_and_score(dice_to_hold, "Chance")
+    screen = play(dice, keys)
+
+    assert screen.held == [False, False, False, False, False]
+    assert screen.dice == [0, 0, 0, 0, 0]
+    assert "Round 2 of 15" in screen.info
+    assert "Rolls ● ● ●" in screen.info
+    assert screen.scores["Chance"] == "16"
 
 
 def test_pressing_a_die_twice_releases_it(play):
