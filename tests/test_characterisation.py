@@ -91,6 +91,13 @@ def test_pressing_a_die_twice_releases_it(play):
     assert screen_after_one_pass.held == [False, False, False, False, False]
 
 
+def test_held_dice_keep_their_value(play):
+    screen = play([1, 2, 2, 4, 3, 2, 5, 6], roll() + hold(2, 3) + roll())
+
+    assert screen.held == [False, True, True, False, False]
+    assert screen.dice == [2, 2, 2, 5, 6]
+
+
 def test_hold_after_the_last_roll_is_refused(play):
     """Die holding disabled after all the three rolls & only a message is shown."""
     dice = [1, 2, 3, 4, 5] + [6, 5, 4, 3, 2] + [2, 2, 3, 3, 4]  # 5 dice each per roll
