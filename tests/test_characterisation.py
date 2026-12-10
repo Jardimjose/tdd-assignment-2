@@ -35,6 +35,24 @@ def test_first_roll_shows_the_dice(play):
     assert "● ● ○" in screen.info  # `in`- tests for a substring in a larger string
 
 
+def test_possible_column_after_a_roll(play):
+    screen = play([1, 1, 4, 4, 4], roll())
+
+    expected_one_pair = "2"  # Known Bug: normal behaviour should be 8
+    expected_two_pairs = "10"
+    expected_three_of_a_kind = "12"
+    expected_full_house = "14"
+    expected_chance = "14"
+
+    assert "Round 1 of 15" in screen.info
+    assert screen.possible["One pair"] == expected_one_pair
+    assert screen.possible["Two pairs"] == expected_two_pairs
+    assert screen.possible["Three of a kind"] == expected_three_of_a_kind
+    assert screen.possible["Full house"] == expected_full_house
+    assert screen.possible["Chance"] == expected_chance
+    assert screen.scores == empty_scorecard()
+
+
 def test_third_roll_message(play):
     dice = [3, 1, 6, 2, 2] + [5, 4, 1, 6, 3] + [2, 6, 4, 4, 1]
     keys = rolls_three_times()
