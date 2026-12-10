@@ -107,7 +107,7 @@ class YatzyApp(App):
             t.add_row(c, "", "", key=c)
         t.add_row(Text("Total", style="bold"), "", "", key="Total")
         t.focus()
-        self.msg = "Press space to roll the dice."
+        self.game.msg= "Press space to roll the dice."
         self.show()
 
     def new_game(self):
@@ -132,7 +132,7 @@ class YatzyApp(App):
         if row < 6:
             c = cats[row]
         elif row == 6 or row == 7 or row == 17:
-            self.msg = "Choose a category, not a sum."  # bug?
+            self.game.msg = "Choose a category, not a sum."  # bug?
             self.show()
             return
         else:
