@@ -1,4 +1,4 @@
-# Assignment 2: *the name of your group*
+# Assignment 2: *Group 15*
 
 <!--
 The group's report: 1–2 pages, in your own words. Keep the headings, and replace each comment with your text.
@@ -96,6 +96,34 @@ To make sure everyone in the group got an experience writing tests, we split the
 Looking back, there are two main things we'd change for next time:
 1. **Use Separate Branches:** Merging everything straight into `main` got pretty messy. Splitting up the work onto separate branches from the start would have saved us a lot of headache with merge conflicts.
 2. **Modularize Test Files:** Right now, all of our tests are dumped into a single `tests/test_characterisation.py` file, which makes it a bit hard to navigate. Splitting them up into separate, clearly named files—like `test_score.py`, `test_game.py`, and `test_ui.py`—would make it much easier to track what each test is actually doing.
+
+
+### Phase 3: Spliting the code
+
+#### Team Split & Coordination
+* **Collaborative Restructuring:** All four group members participated directly in splitting the codebase rather than having one person have to do it on their own, everyone had Hands-on involvement which ensured everyone gained a clear understanding of the core logic before splitting into individual branches for future work, while preventing anyone from feeling left out of architectural decisions. Jose moved `calc` to `scoring.py` (`bc2ee16`), Julia created the class `Game` in `game.py` (`c400756`), Chrispine moved `score_category` and connected `app.py` to it (`54f12dc`), and Beatrice fixed the errors so that the game ran again (`df1ec0e`).
+
+---
+
+#### Module Boundaries
+
+Before there were no boundaries and made it a lot harder to find and test certain parts of the code. Alot of those issues still remain at this point but the code split has created some boundaries which will help much more later.
+
+| Part | Offers (in → out) | Uses from the others | Does not know about |
+| :--- | :--- | :--- | :--- |
+| **`scoring.py`** | `cats`: the 15 category names in scorecard order. `score(category, dice)`: a category name and a list of 5 dice → the points as an `int`. | nothing | the game, rounds, rolls, Textual |
+| **`game.py`** | `new_game()`, `roll()`, `hold(i)` (`i` = 0–4), `score_category(c)` → `True` if scored, `False` if refused, `possible_score(c)` → `int`, or `None` before the first roll, `totals()` → `(total, upper, bonus)`. State: `d`, `h`, `r`, `sc`, `turn`, `msg`. | `score`, `cats` | Textual, rows, widgets |
+| **`app.py`** | The Textual user interface: maps cursor rows to categories, refuses the rows Sum, Bonus and Total, draws the dice and the scorecard, shows the end screen. | `Game` (its methods, and reads `d`, `h`, `r`, `sc`, `turn`, `msg` directly), `cats` | |
+
+The imports go one way: `app.py` → `game.py` → `scoring.py`.
+
+---
+
+#### What Went Wrong & Lessons Learned
+* **Immediate Test Failures (57/57 Red):** The initial set of commits failed all 57 tests. While we did expect it during a structural move, the lack of smaller, incremental commits made it much harder to isolate issues or safely revert specific changes should we needed it. 
+* **Commit size and mistakes:** We recognized mid-refactor that our changes were too large to commit cleanly. Though a group memeber did highlight this during the code split we felt that we were "too far gone" to fix it at that point but made notes to avoid it in the future. The group felt it was a well learnt practical lesson of *WHY* not to do it that way. 
+
+---
 
 ## The numbers before and after
 
