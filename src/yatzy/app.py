@@ -7,6 +7,8 @@ from textual.binding import Binding
 from textual.containers import Horizontal, Vertical
 from textual.screen import ModalScreen
 from textual.widgets import DataTable, Footer, Header, Static
+from yatzy.game import Game
+from yatzy.scoring import cats, score
 
 # pips for each side of the die, row by row
 faces = {
@@ -107,18 +109,35 @@ class YatzyApp(App):
         self.show()
 
     def action_new_game(self):
-        self.new_game()
+        self.game.new_game()
+        self.query_one(DataTable).move_cursor(row=0)
+        self.show()
 
     def action_roll(self):
-        pass
+        self.game.roll()
+        self.show()
 
     def action_hold(self, i):
-       pass
-
+        self.game.hold(i)
+        self.show()
 
     def action_score(self):  # noqa: C901
-        pass
-
+        t = self.query_one(DataTable)
+        row = t.cursor_row
+        if row < 6:
+            c = cats[row]
+        elif row == 6 or row == 7 or row == 17:
+            self.msg = "Choose a category, not a sum."  # bug?
+            self.show()
+            return
+        else:
+            c = cats[row - 2]
+            self.show()
+        if self.turn > 15:  # bug?
+            tot, u, bonus = self.game.totals
+            self.push_screen(EndScreen(tot, u, u > 63))
+        
+    
     def on_data_table_row_selected(self, event):
         self.action_score()
 

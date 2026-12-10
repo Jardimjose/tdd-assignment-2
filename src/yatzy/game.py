@@ -19,13 +19,11 @@ class Game:
         self.sc = {}
         self.turn = 1
         self.msg = "A new game. Press space to roll the dice."
-        #self.query_one(DataTable).move_cursor(row=0)
-        #self.show()
+       
 
     def roll(self):
         if self.r == 0:
             self.msg = "No rolls left: choose a category and press enter."
-            #self.show()
             return
         if self.turn > 15:  # check that
             return
@@ -37,7 +35,7 @@ class Game:
             self.msg = "Choose a category and press enter."
         else:
             self.msg = "Hold dice with 1-5 and roll again, or score."
-        #self.show()
+        
 
     def hold(self, i):
         # you can only hold after the first roll
@@ -48,30 +46,16 @@ class Game:
         else:
             self.h[i] = not self.h[i]
             self.msg = ""
-        #self.show()
 
-    def score(self):  # noqa: C901
-        #t = self.query_one(DataTable)
-        c = cats[0]
-        #row = t.cursor_row
+    def score_category(self, c):  # noqa: C901
         # the rows Sum and Bonus are between the sections
-        if row < 6:
-            c = cats[row]
-        elif row == 6 or row == 7 or row == 17:
-            self.msg = "Choose a category, not a sum."  # bug?
-            #self.show()
-            return
-        else:
-            c = cats[row - 2]
         if self.r == 3:
             self.msg = "Roll the dice first."
-            #self.show()
-            return
+            return False
         if c in self.sc:
             self.msg = c + " is already used. Choose another category."
-            #self.show()
-            return
-        p = self.calc(c, self.d)
+            return False
+        p = self.score(c, self.d)
         self.sc[c] = p
         if p == 0:
             self.msg = c + ": 0 points. A sacrifice."
@@ -82,18 +66,20 @@ class Game:
         self.r = 3
         self.h = [False, False, False, False, False]
         self.d = [0, 0, 0, 0, 0]
-        #self.show()
-        if self.turn > 15:  # bug?
-            u = 0
-            for x in cats[:6]:
-                u = u + self.sc[x]
-            tot = 0
-            for x in self.sc:
-                tot = tot + self.sc[x]
-            # bonus if 63 or more
-            if u > 63:  # bug / state that 63 is the max score to get the bonus
-                tot = tot + 50
-            # self.push_screen(EndScreen(tot, u, u > 63))
+        return True
+        
+    def total(self):
+        u = 0
+        for x in cats[:6]:
+            u = u + self.sc[x]
+        tot = 0
+        for x in self.sc:
+            tot = tot + self.sc[x]
+        # bonus if 63 or more
+        if u > 63:  # bug / state that 63 is the max score to get the bonus
+            tot = tot + 50
+        return tot,u, u > 63
+        
 
     def old_bonus(self):  # bug?
         u = 0
