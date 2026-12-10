@@ -107,7 +107,7 @@ class YatzyApp(App):
             t.add_row(c, "", "", key=c)
         t.add_row(Text("Total", style="bold"), "", "", key="Total")
         t.focus()
-        self.game.msg= "Press space to roll the dice."
+        self.game.msg = "Press space to roll the dice."
         self.show()
 
     def new_game(self):
