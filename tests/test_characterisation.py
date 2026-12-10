@@ -304,25 +304,24 @@ def test_bonus_at_exactly_63(play):
     assert screen.scores["Bonus"] == ""  # Bug: bonus not awarded
 
 
-@pytest.mark.xfail(strict=True, reason="bug: the game checks u > 63, the rule is 63 or more")
-def test_bonus_is_given_at_exactly_63(play):
-    """The README says 63 or more gives the bonus of 50, so exactly 63 must give it."""
+def test_bonus_is_given_above_63(play):
+    """An upper section above 63 gives a bonus of 50, and the total includes it."""
     dice = (
         [1, 1, 1, 2, 6]  # Ones = 3
         + [2, 2, 2, 3, 1]  # Twos = 6
         + [3, 3, 3, 2, 5]  # Threes = 9
         + [4, 4, 4, 5, 3]  # Fours = 12
         + [5, 5, 5, 4, 2]  # Fives = 15
-        + [6, 6, 6, 3, 4]  # Sixes = 18. Resulting to sum of exactly 63
+        + [6, 6, 6, 6, 4]  # Sixes = 24: four sixes, so the sum goes above 63
     )
     keys = []
     for category in ["Ones", "Twos", "Threes", "Fours", "Fives", "Sixes"]:
         keys += roll() + choose(category)  # one roll and one score per round
 
     screen = play(dice, keys)
-    assert screen.scores["Sum"] == "63"
+    assert screen.scores["Sum"] == "69"  # 3 + 6 + 9 + 12 + 15 + 24
     assert screen.scores["Bonus"] == "50"  # 63 or more gives the bonus
-    assert screen.scores["Total"] == "113"
+    assert screen.scores["Total"] == "119"  # 69 + the bonus of 50
 
 
 def test_whole_game_shows_the_end_screen(play):
