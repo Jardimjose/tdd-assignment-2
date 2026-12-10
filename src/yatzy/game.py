@@ -1,9 +1,9 @@
 import random
+
 from yatzy.scoring import cats, score
 
 
 class Game:
-
     def __init__(self):
         self.d = [0, 0, 0, 0, 0]
         self.h = [False, False, False, False, False]
@@ -19,7 +19,6 @@ class Game:
         self.sc = {}
         self.turn = 1
         self.msg = "A new game. Press space to roll the dice."
-       
 
     def roll(self):
         if self.r == 0:
@@ -35,7 +34,6 @@ class Game:
             self.msg = "Choose a category and press enter."
         else:
             self.msg = "Hold dice with 1-5 and roll again, or score."
-        
 
     def hold(self, i):
         # you can only hold after the first roll
@@ -47,6 +45,11 @@ class Game:
             self.h[i] = not self.h[i]
             self.msg = ""
 
+    def possible_score(self, c):
+        if self.r < 3:
+            return score(c, self.d)
+        return None
+
     def score_category(self, c):  # noqa: C901
         # the rows Sum and Bonus are between the sections
         if self.r == 3:
@@ -55,7 +58,7 @@ class Game:
         if c in self.sc:
             self.msg = c + " is already used. Choose another category."
             return False
-        p = self.score(c, self.d)
+        p = score(c, self.d)
         self.sc[c] = p
         if p == 0:
             self.msg = c + ": 0 points. A sacrifice."
@@ -67,8 +70,8 @@ class Game:
         self.h = [False, False, False, False, False]
         self.d = [0, 0, 0, 0, 0]
         return True
-        
-    def total(self):
+
+    def totals(self):
         u = 0
         for x in cats[:6]:
             u = u + self.sc[x]
@@ -78,8 +81,7 @@ class Game:
         # bonus if 63 or more
         if u > 63:  # bug / state that 63 is the max score to get the bonus
             tot = tot + 50
-        return tot,u, u > 63
-        
+        return tot, u, u > 63
 
     def old_bonus(self):  # bug?
         u = 0
