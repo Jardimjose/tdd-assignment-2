@@ -75,6 +75,28 @@ between them are (the names of the functions and the data they pass), and what e
 Refer to commits where it helps. Say which bugs you fixed, and how the test came first.
 -->
 
+### Phase 2: Test Implementation & Workflow
+
+#### Overview & Coverage
+In Phase 2, we put together a list of 20 characterization tests (22 test functions in the end, 60 test cases with the parametrized ones) to make sure we covered all the existing code. After implementing them and running `uv run poe coverage`, we hit around **94% coverage**, which we felt was pretty good, though there are still a few lines that showed was not covered.
+
+To make sure everyone in the group got an experience writing tests, we split the work evenly so each person wrote roughly five tests. We also used a local `TEST-PLAN.md` file (added to `.gitignore` so it wouldn't clutter the actual repo) to keep track of who was doing what.
+
+#### Git Workflow & Collaboration
+* **Working on Main:** We decided to all commit directly to the `main` branch instead of creating separate feature branches, thinking it would be simpler before splitting off later. However, because we were often editing similar lines of code at the same time, this ended up causing quite a few merge conflicts.
+* **Resolving Conflicts:** We worked through the conflicts together by reviewing what needed to be kept, added, or removed. At one point, a merge conflict accidentally caused a few duplicated tests, which we caught and cleaned up.
+* **Atomic Commits:** To stay safe, we tried to put every single test into its own individual commit. That way, if anything broke, it would be easy to revert just that specific test without messing up the rest of the work.
+
+#### Key Takeaways & Surprises
+* **Finding Bugs with `xfail`:** One of the biggest surprises was how many bugs were already hiding in the codebase. When we wrote certain tests and saw them fail, we realized the code itself was actually buggy. Using `xfail` turned out to be really helpful for flagging these bugs without breaking our tests
+* **Confusing variable names** We also found it really hard to understand the code, it took a lot of time to figure out what the variables were doing or what they implied.
+* **Helper Functions:** We wrote a few helper functions to reduce the repetitive code across the tests. There's definitely room to add more helpers to clean things up even further, which we plan to look into during Phases 3 and 4.
+
+#### What We Would Do Differently
+Looking back, there are two main things we'd change for next time:
+1. **Use Separate Branches:** Merging everything straight into `main` got pretty messy. Splitting up the work onto separate branches from the start would have saved us a lot of headache with merge conflicts.
+2. **Modularize Test Files:** Right now, all of our tests are dumped into a single `tests/test_characterisation.py` file, which makes it a bit hard to navigate. Splitting them up into separate, clearly named files—like `test_score.py`, `test_game.py`, and `test_ui.py`—would make it much easier to track what each test is actually doing.
+
 ## The numbers before and after
 
 <!--
