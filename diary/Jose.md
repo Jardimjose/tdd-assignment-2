@@ -18,3 +18,70 @@ A few lines after each work session, newest entry at the bottom. Copy the templa
 
 **Commits:** abc1234, def5678
 -->
+
+## 9 December: characterisation tests
+
+**Phase:** 2
+
+**What I did:**
+- Tests: #10 (holds and dice reset after scoring), #15 (zero points is a sacrifice) and #19 (a whole game to
+  the end screen).
+- Helpers in `tests/helper.py`: `empty_scorecard()`, `roll_hold_reroll_and_score()`, `CATEGORIES` and
+  `play_whole_game()`. I made them because the same lines were repeated in several tests. A helper with a clear
+  name makes each test shorter and says what it does, and a fix in one place fixes every test that uses it.
+
+**What I learned:**
+- **Print the screen before writing the asserts.** While writing the tests, I found it helpful to print what the
+  screen looked like first. It showed me what the messages and scores actually were at that point in the game.
+  This suits characterisation tests, because the point is to pin down what the game does today, not what I think
+  it does. I added `assert False` to make the test fail on purpose, because pytest only shows the printed output
+  of a failing test. When a test passes, it only counts it as passed.
+- **Work out the expected values by hand.** For the whole-game test, I used the same dice, `[1, 2, 3, 4, 5]`, in
+  all 15 rounds and calculated the total (45) on paper before running it. I picked dice with no pairs so that the
+  known bugs in *Two pairs* and *Full house* could not change the total. Then the test checks the end screen and
+  nothing else.
+- **Check the whole message.** An assert with `in` and only part of a message would also pass if the game showed
+  the wrong category, so I compare the whole message with `==` when I know it exactly. I use `in` only when the
+  rest of the line belongs to other tests.
+- **Run only the test you are working on.** As the group added more tests, a full run got slower. This was
+  expected: `PLAYBOOK.md` says each test through the user interface takes about half a second. While working, I
+  ran only my own test with `uv run pytest tests/test_characterisation.py::<name of the test>`, and ran all of
+  them with `uv run poe check` before committing.
+
+**What went wrong:**
+- In my first helper, I passed the list of dice to hold to `hold()` as one value, and called `choose("Chance")`
+  instead of using the category passed in. The test showed what was missing, and I fixed it. If I had written
+  the test before the helper, as TDD says, I would have found it even sooner.
+
+**Commits:** 8c93064, 613feb5, c98708e, 85f56ff, 7941053, 6028acc, a740e41, 2d27444
+
+
+## 10 December: wrapping up phase 2
+
+**Phase:** 2
+
+**What I did:**
+- Put the tests in the same order as the numbers in our orignal list of tests, so that it is easy to see which tests are
+  done and which are missing, and where a new test goes.
+- Moved some repeated logic into a helper function, so that the tests are easier to read and new tests are less
+  work to write.
+- Added checks to the start screen test and the sacrifice test.
+- Added the `diary` folder with a diary for each of us.
+- While reading `PLAYBOOK.md` again, I noticed that we were supposed to tag the commit with the measurements as
+  `before`, and we had forgotten. I put the tag on Julia's commit with `metrics/before.txt` and pushed it. I chose
+  that commit because the code in it is still exactly the starter code, so it matches the numbers in the file.
+  Later commits had already changed `app.py`, with bug comments and formatting.
+
+**What we decided together, and why:**
+- We stopped tracking `.python-version`. It is a local setting, and `uv sync` takes the Python version from
+  `pyproject.toml`, so the file does not need to be in the repo.
+- We used `# bug` comments at first to mark the bugs we found. While writing the first tests, we learned that
+  `xfail` is not only for a test that is expected to fail: it can also mark a test that shows a bug. With
+  `strict=True`, the test turns red when the bug is fixed, so it reminds us to update it. When all the bugs are
+  fixed in phase 4, there should be no `xfail` tests left.
+
+**Questions for the group:**
+- Should we put similar tags on our finished individual work later? That would make it easier to show at the
+  seminar.
+
+**Commits:** e39ef28, 52b26b0
