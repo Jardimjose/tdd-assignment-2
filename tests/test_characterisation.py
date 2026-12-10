@@ -279,6 +279,27 @@ def test_bonus_at_exactly_63(play):
     assert screen.scores["Bonus"] == ""  # Bug: bonus not awarded
 
 
+@pytest.mark.xfail(strict=True, reason="bug: the game checks u > 63, the rule is 63 or more")
+def test_bonus_is_given_at_exactly_63(play):
+    """The README says 63 or more gives the bonus of 50, so exactly 63 must give it."""
+    dice = (
+        [1, 1, 1, 2, 6]  # Ones = 3
+        + [2, 2, 2, 3, 1]  # Twos = 6
+        + [3, 3, 3, 2, 5]  # Threes = 9
+        + [4, 4, 4, 5, 3]  # Fours = 12
+        + [5, 5, 5, 4, 2]  # Fives = 15
+        + [6, 6, 6, 3, 4]  # Sixes = 18. Resulting to sum of exactly 63
+    )
+    keys = []
+    for category in ["Ones", "Twos", "Threes", "Fours", "Fives", "Sixes"]:
+        keys += roll() + choose(category)  # one roll and one score per round
+
+    screen = play(dice, keys)
+    assert screen.scores["Sum"] == "63"
+    assert screen.scores["Bonus"] == "50"  # 63 or more gives the bonus
+    assert screen.scores["Total"] == "113"
+
+
 def test_whole_game_shows_the_end_screen(play):
     """After the last category is scored, the end screen shows the total, bonus and a verdict."""
     dice = [1, 2, 3, 4, 5] * 15  # the same roll in all 15 rounds: no pairs, so no known bugs
