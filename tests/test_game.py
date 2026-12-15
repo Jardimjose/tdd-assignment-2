@@ -29,3 +29,14 @@ def test_fourth_roll_is_refused():
 
     assert game.r == 0
     assert game.d == dice_before
+
+
+def test_fourth_roll_sets_no_rolls_left_message():
+    """A fourth roll tells the player that no rolls are left."""
+    game = Game()
+    for _ in range(3):
+        game.roll()
+
+    game.roll()
+
+    assert "No rolls left" in game.msg
