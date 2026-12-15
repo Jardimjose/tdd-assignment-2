@@ -8,3 +8,11 @@ def test_new_game_has_three_rolls_left():
     game = Game()
     rolls_left = 3
     assert game.r == rolls_left
+
+
+def test_each_roll_uses_one_roll():
+    """Each roll uses one of the three rolls: 3, 2, 1, 0."""
+    game = Game()
+    for expected in [2, 1, 0]:
+        game.roll()
+        assert game.r == expected
