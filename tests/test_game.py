@@ -38,5 +38,13 @@ def test_fourth_roll_sets_no_rolls_left_message():
         game.roll()
 
     game.roll()
-
     assert "No rolls left" in game.msg
+
+
+def test_message_after_first_roll_says_hold_or_roll_again():
+    """After the first roll, the player may hold dice and roll again, or score."""
+    game = Game()
+
+    game.roll()
+
+    assert "roll again, or score." in game.msg
