@@ -58,3 +58,11 @@ def test_message_after_third_roll_says_choose_a_category():
         game.roll()
 
     assert "Choose a category" in game.msg
+
+
+def test_rolled_dice_are_between_one_and_six():
+    """Every rolled die shows 1 to 6."""
+    game = Game()
+    game.roll()
+    for die in game.d:
+        assert 1 <= die <= 6
