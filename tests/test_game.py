@@ -48,3 +48,13 @@ def test_message_after_first_roll_says_hold_or_roll_again():
     game.roll()
 
     assert "roll again, or score." in game.msg
+
+
+def test_message_after_third_roll_says_choose_a_category():
+    """After the last roll, the player is told to choose a category."""
+    game = Game()
+
+    for _ in range(3):
+        game.roll()
+
+    assert "Choose a category" in game.msg
