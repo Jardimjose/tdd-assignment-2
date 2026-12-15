@@ -16,3 +16,16 @@ def test_each_roll_uses_one_roll():
     for expected in [2, 1, 0]:
         game.roll()
         assert game.r == expected
+
+
+def test_fourth_roll_is_refused():
+    """A fourth roll changes neither the dice nor the rolls left."""
+    game = Game()
+    for _ in range(3):
+        game.roll()
+    dice_before = list(game.d)
+
+    game.roll()
+
+    assert game.r == 0
+    assert game.d == dice_before
