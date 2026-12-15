@@ -85,3 +85,34 @@ A few lines after each work session, newest entry at the bottom. Copy the templa
   seminar.
 
 **Commits:** e39ef28, 52b26b0
+
+
+## 15 December: unit tests of the rolls in Game
+
+**Phase:** 4
+
+**What I did:**
+- Today I wrote 7 unit tests covering the roll mechanics of `Game` in `game.py`:
+  - `test_new_game_has_three_rolls_left`
+  - `test_each_roll_uses_one_roll`
+  - `test_fourth_roll_is_refused`
+  - `test_fourth_roll_sets_no_rolls_left_message`
+  - `test_message_after_first_roll_says_hold_or_roll_again`
+  - `test_message_after_third_roll_says_choose_a_category`
+  - `test_rolled_dice_are_between_one_and_six`
+
+**What we decided together, and why:**
+- **Split the game section into dice and rules:** Chris and I discussed separating the dice handling from the game rules so our responsibilities are clearer and easier to maintain.
+- **Create a fresh `Game()` instance per test instead of sharing a global one:** Reusing a single instance would have introduced a shared state that makes tests depend on an execution order. instantiating `Game()` per test is cheap and keeps tests isolated.
+- **Split `test_fourth_roll_is_refused` into two tests:** One test verifies state invariance (rolls and dice unchanged), while a separate test (`test_fourth_roll_sets_no_rolls_left_message`) checks the UI/status message so each test matches what its name promises.
+
+**What I learned:**
+- Assigning `dice_before = game.d` only creates a reference alias to the same list, so in order to copy the list I used `list(game.d)` since it was required to compare before-and-after states.
+- In Python, `&` is bitwise AND and binds tighter than comparison operators, so `die >= 1 & die <= 6` was evaluating incorrectly. To combine comparisons, the keyword `and` should be used instead, or a chained comparison like `1 <= die <= 6`.
+- Test names should strictly reflect everything they assert.
+
+**What went wrong:**
+- Making the copy of the `game.d` was wrong since I was not actually making a copy, just pointing to the same state.
+- Used the `&` operator for a comparison instead of the correct `and` keyword in Python. This caused the bitwise operation to happen rather than a comparison.
+
+**Commits:** 913ec2d, a64816b, f11c3cf, ae82a7e, cad9639, 5afc1f4, f2fd8b9
