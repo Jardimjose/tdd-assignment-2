@@ -94,8 +94,16 @@ def test_hold_after_a_roll_holds_the_die():
     assert game.h[1] is True
     assert game.msg == ""
 
+
 def test_hold_twice_releases_the_die():
-    raise NotImplementedError
+    game = Game()
+    game.r = 2
+
+    game.hold(1)
+    game.hold(1)
+
+    assert game.h[1] is False
+    assert game.msg == ""
 
 
 def test_held_die_keeps_its_value_when_rolling():
