@@ -116,3 +116,29 @@ A few lines after each work session, newest entry at the bottom. Copy the templa
 - Used the `&` operator for a comparison instead of the correct `and` keyword in Python. This caused the bitwise operation to happen rather than a comparison.
 
 **Commits:** 913ec2d, a64816b, f11c3cf, ae82a7e, cad9639, 5afc1f4, f2fd8b9
+
+## 22 December: characterisation tests for hold in Game
+
+**Phase:** 4
+
+**What I did:**
+- Wrote characterisation tests for `Game.hold()` (and how it interacts with `roll()`), all are passing against the current code:
+  - `test_hold_before_first_roll_is_refused`
+  - `test_hold_before_first_roll_sets_roll_first_message`
+  - `test_hold_after_a_roll_holds_the_die`
+  - `test_hold_twice_releases_the_die`
+  - `test_held_die_keeps_its_value_when_rolling`
+  - `test_hold_after_last_roll_is_refused`
+
+**What we decided together, and why:**
+- Kept the focus on characterisation tests for `hold()` first so we focus on what the code actually does before we touch anything in the dice/rules split or merge into `dev` with Chris and the group.
+
+**What I learned:**
+- Characterisation tests are basically a safety net for existing code—they're supposed to be green right away because they're documenting current behavior, not creating new rules.
+- Using `monkeypatch` on `random.randint` makes dice tests way less annoying and easy to control certain outcomes.
+- Copying the holds with `list(game.h)` before the action, the same way as `list(game.d)`, means the assert compares against the old state, so it actually proves that nothing changed.
+
+**What went wrong:**
+- At first I tried to force a strict red-green cycle with `NotImplementedError` on the `hold()` tests before remembering they were characterisation tests, so I had to change to a green from the start and keep them green against `Game`.
+
+**Commits:** e8d1da7, d92cd44, 49646be, d617b48, 5d16d2a, b85c1e5, 291b0f5
