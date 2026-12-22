@@ -68,7 +68,7 @@ def test_rolled_dice_are_between_one_and_six():
         assert 1 <= die <= 6
 
 
-def test_hold_before_first_roll_is_refused ():
+def test_hold_before_first_roll_is_refused():
     game = Game()
     holds_before = list(game.h)
 
@@ -77,23 +77,25 @@ def test_hold_before_first_roll_is_refused ():
     assert game.h == holds_before
 
 
-def test_hold_before_first_roll_sets_roll_first_message ():
+def test_hold_before_first_roll_sets_roll_first_message():
+    game = Game()
+
+    game.hold(0)
+
+    assert game.msg == "Roll the dice first."
+
+
+def test_hold_after_a_roll_holds_the_die():
     raise NotImplementedError
 
 
-def test_hold_after_a_roll_holds_the_die ():
+def test_hold_twice_releases_the_die():
     raise NotImplementedError
 
 
-def test_hold_twice_releases_the_die ():
+def test_held_die_keeps_its_value_when_rolling():
     raise NotImplementedError
 
 
-def test_held_die_keeps_its_value_when_rolling ():
+def test_hold_after_last_roll_is_refused():
     raise NotImplementedError
-
-
-def test_hold_after_last_roll_is_refused ():
-    raise NotImplementedError
-
-
