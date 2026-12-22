@@ -122,4 +122,12 @@ def test_held_die_keeps_its_value_when_rolling(monkeypatch):
 
 
 def test_hold_after_last_roll_is_refused():
-    raise NotImplementedError
+    game = Game()
+    game.r = 0
+    game.h = [False, True, False, False, False]
+    holds_before = list(game.h)
+
+    game.hold(0)
+
+    assert game.h == holds_before
+    assert game.msg == "No rolls left: choose a category."
