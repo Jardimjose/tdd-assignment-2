@@ -1,5 +1,7 @@
 """Unit tests of the dice and rolls in Game, without the user interface."""
 
+import random
+
 from yatzy.game import Game
 
 
@@ -106,8 +108,17 @@ def test_hold_twice_releases_the_die():
     assert game.msg == ""
 
 
-def test_held_die_keeps_its_value_when_rolling():
-    raise NotImplementedError
+def test_held_die_keeps_its_value_when_rolling(monkeypatch):
+    monkeypatch.setattr(random, "randint", lambda a, b: 6)
+    game = Game()
+    game.r = 2
+    game.d = [1, 2, 3, 4, 5]
+    game.h = [False, True, False, False, False]
+
+    game.roll()
+
+    assert game.d[1] == 2
+    assert game.d == [6, 2, 6, 6, 6]
 
 
 def test_hold_after_last_roll_is_refused():
