@@ -86,8 +86,13 @@ def test_hold_before_first_roll_sets_roll_first_message():
 
 
 def test_hold_after_a_roll_holds_the_die():
-    raise NotImplementedError
+    game = Game()
+    game.r = 2
 
+    game.hold(1)
+
+    assert game.h[1] is True
+    assert game.msg == ""
 
 def test_hold_twice_releases_the_die():
     raise NotImplementedError
