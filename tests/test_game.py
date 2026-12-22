@@ -66,3 +66,29 @@ def test_rolled_dice_are_between_one_and_six():
     game.roll()
     for die in game.d:
         assert 1 <= die <= 6
+
+
+def test_hold_before_first_roll_is_refused ():
+    raise NotImplementedError
+
+
+def test_hold_before_first_roll_sets_roll_first_message ():
+    raise NotImplementedError
+
+
+def test_hold_after_a_roll_holds_the_die ():
+    raise NotImplementedError
+
+
+def test_hold_twice_releases_the_die ():
+    raise NotImplementedError
+
+
+def test_held_die_keeps_its_value_when_rolling ():
+    raise NotImplementedError
+
+
+def test_hold_after_last_roll_is_refused ():
+    raise NotImplementedError
+
+
