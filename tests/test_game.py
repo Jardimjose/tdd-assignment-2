@@ -69,7 +69,12 @@ def test_rolled_dice_are_between_one_and_six():
 
 
 def test_hold_before_first_roll_is_refused ():
-    raise NotImplementedError
+    game = Game()
+    holds_before = list(game.h)
+
+    game.hold(0)
+
+    assert game.h == holds_before
 
 
 def test_hold_before_first_roll_sets_roll_first_message ():
