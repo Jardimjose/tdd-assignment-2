@@ -142,3 +142,29 @@ A few lines after each work session, newest entry at the bottom. Copy the templa
 - At first I tried to force a strict red-green cycle with `NotImplementedError` on the `hold()` tests before remembering they were characterisation tests, so I had to change to a green from the start and keep them green against `Game`.
 
 **Commits:** e8d1da7, d92cd44, 49646be, d617b48, 5d16d2a, b85c1e5, 291b0f5
+
+## 23 December: reset tests and random-generator seam in Game
+
+**Phase:** 4
+
+**What I did:**
+- Added characterisation/reset tests for `Game`:
+  - `test_new_game_resets_dice_holds_and_rolls`
+  - `test_scoring_resets_dice_holds_and_rolls_for_next_round`
+- Added tests for the random-generator seam on `Game.roll()`:
+  - `test_roll_uses_the_given_random_generator` (started red before `roll()` accepted an RNG argument)
+  - `test_only_unheld_dice_change_with_a_given_generator`
+- Updated `Game.roll(self, rng=random)` so it uses `rng.randint(1, 6)` instead of hardcoding `random.randint`.
+
+**What we decided together, and why:**
+- Using an optional `rng=random` lets us keep normal gameplay unchanged while letting tests pass a fake generator instead of relying on global monkeypatching.
+
+**What I learned:**
+- A tiny `FakeRng` with an iterator is way clearer for testing held dice—if `roll()` accidentally calls `randint` for held dice, it blows up immediately instead of hiding bugs.
+- Keeping `rng=random` as the default means existing callers don't break while we work toward the dice/rules split and `dev` merge.
+- pytest hides `print` output from passing tests, so to see what is happening I run the test with `-s`, for example `uv run pytest tests/test_game.py -k scoring_resets -s`, and remove the print before committing.
+
+**What went wrong:**
+- `test_roll_uses_the_given_random_generator` failed at first (as expected on red) because `Game.roll()` didn't take a generator parameter yet, and I had to double-check the monkeypatch target path for `score` in the scoring reset test.
+
+**Commits:** 02e97ec, 394d83d, 85c48ca, 18c457e, 127a222, 4cc59ba, c26384e, 3df30b7, 4bea884, 7705eb5
