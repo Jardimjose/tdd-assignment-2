@@ -5,7 +5,7 @@ import random
 from yatzy.game import Game
 
 
-class FakeDie:
+class FakeRng:
     def __init__(self, values):
         self.values = iter(values)
 
@@ -174,3 +174,4 @@ def test_scoring_resets_dice_holds_and_rolls_for_next_round():
     assert game.h == [False, False, False, False, False]
     assert game.r == 3
     assert game.turn == 3
+
