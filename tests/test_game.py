@@ -131,3 +131,24 @@ def test_hold_after_last_roll_is_refused():
 
     assert game.h == holds_before
     assert game.msg == "No rolls left: choose a category."
+
+
+def test_new_game_resets_dice_holds_and_rolls():
+    game = Game()
+    game.d = [1, 2, 3, 4, 5]
+    game.h = [True, False, True, False, True]
+    game.r = 0
+    game.sc = {"ones": 3}
+    game.turn = 5
+    game.msg = "Choose a category and press enter."
+
+    game.new_game()
+
+    assert game.d == [0, 0, 0, 0, 0]
+    assert game.h == [False, False, False, False, False]
+    assert game.r == 3
+    assert game.sc == {}
+    assert game.turn == 1
+    assert game.msg == "A new game. Press space to roll the dice."
+
+
