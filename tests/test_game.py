@@ -152,3 +152,18 @@ def test_new_game_resets_dice_holds_and_rolls():
     assert game.msg == "A new game. Press space to roll the dice."
 
 
+def test_scoring_resets_dice_holds_and_rolls_for_next_round():
+    game = Game()
+    game.r = 1
+    game.d = [1, 1, 1, 2, 3]
+    game.h = [True, True, True, False, False]
+    game.turn = 2
+
+    scored = game.score_category("Ones")
+
+    assert scored is True
+    assert game.d == [0, 0, 0, 0, 0]
+    assert game.h == [False, False, False, False, False]
+    assert game.r == 3
+    assert game.turn == 3
+
