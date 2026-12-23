@@ -178,9 +178,7 @@ def test_scoring_resets_dice_holds_and_rolls_for_next_round():
     assert game.turn == 3
 
 
-@pytest.mark.xfail(
-    strict=True, raises=TypeError, reason="roll does not take a random generator yet"
-)
+
 def test_roll_uses_the_given_random_generator():
     game = Game()
     rng = FakeRng([2, 4, 6, 1, 3])
