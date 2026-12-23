@@ -6,15 +6,21 @@ from yatzy.scoring import score
 
 
 @pytest.mark.parametrize(
-    "dice, expected",
+    "face, category",
     [
-        ([5, 3, 2, 6, 6], 0),
-        ([2, 4, 1, 4, 6], 1),
-        ([2, 1, 2, 2, 1], 2),
-        ([1, 1, 1, 4, 6], 3),
-        ([1, 1, 1, 2, 1], 4),
-        ([1, 1, 1, 1, 1], 5),
+        (1, "Ones"),
+        (2, "Twos"),
+        (3, "Threes"),
+        (4, "Fours"),
+        (5, "Fives"),
+        (6, "Sixes"),
     ],
 )
-def test_ones_sums_only_dice_with_value_one(dice, expected):
-    assert score("Ones", dice) == expected
+@pytest.mark.parametrize("count", [0, 1, 2, 3, 4, 5])
+def test_upper_categories_sum_only_dice_with_matching_value(face, category, count):
+    remaining_face = 5 if face == 6 else 6
+    dice = [face] * count + [remaining_face] * (5 - count)
+
+    expected = face * count
+
+    assert score(category, dice) == expected
