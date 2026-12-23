@@ -184,3 +184,16 @@ def test_roll_uses_the_given_random_generator():
 
     assert game.d == [2, 4, 6, 1, 3]
     assert game.r == 2
+
+
+def test_only_unheld_dice_change_with_a_given_generator():
+    game = Game()
+    game.r = 2
+    game.d = [1, 2, 3, 4, 5]
+    game.h = [False, True, False, True, False]
+    rng = FakeRng([6, 6, 6])
+
+    game.roll(rng)
+
+    assert game.d == [6, 2, 6, 4, 6]
+    assert game.r == 1
