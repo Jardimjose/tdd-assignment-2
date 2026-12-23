@@ -20,7 +20,7 @@ class Game:
         self.turn = 1
         self.msg = "A new game. Press space to roll the dice."
 
-    def roll(self):
+    def roll(self, rng=random):
         if self.r == 0:
             self.msg = "No rolls left: choose a category and press enter."
             return
@@ -28,7 +28,7 @@ class Game:
             return
         for i in range(5):
             if not self.h[i]:
-                self.d[i] = random.randint(1, 6)
+                self.d[i] = rng.randint(1, 6)
         self.r = self.r - 1
         if self.r == 0:
             self.msg = "Choose a category and press enter."
