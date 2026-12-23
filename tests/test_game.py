@@ -2,6 +2,8 @@
 
 import random
 
+import pytest
+
 from yatzy.game import Game
 
 
@@ -175,3 +177,15 @@ def test_scoring_resets_dice_holds_and_rolls_for_next_round():
     assert game.r == 3
     assert game.turn == 3
 
+
+@pytest.mark.xfail(
+    strict=True, raises=TypeError, reason="roll does not take a random generator yet"
+)
+def test_roll_uses_the_given_random_generator():
+    game = Game()
+    rng = FakeRng([2, 4, 6, 1, 3])
+
+    game.roll(rng)
+
+    assert game.d == [2, 4, 6, 1, 3]
+    assert game.r == 2
