@@ -24,3 +24,26 @@ def test_upper_categories_sum_only_dice_with_matching_value(face, category, coun
     expected = face * count
 
     assert score(category, dice) == expected
+
+
+@pytest.mark.parametrize(
+    "dice, expected",
+    [
+        ([2, 2, 5, 6, 3], 4),
+        pytest.param(
+            [2, 2, 3, 6, 6],
+            12,
+            marks=pytest.mark.xfail(
+                strict=True,
+                reason="bug: One pair sums lowerest pair, not the highest",
+            ),
+        ),
+        ([5, 2, 1, 5, 5], 10),
+        ([1, 2, 5, 6, 3], 0),
+        ([2, 2, 2, 2, 6], 4),
+        ([6, 6, 6, 6, 6], 12),
+    ],
+)
+def test_one_pair_sums_the_highest_pair(dice, expected):
+    # rule: the sum of the two dice of the highest pair.
+    assert score("One pair", dice) == expected
