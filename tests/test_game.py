@@ -4,6 +4,13 @@ import random
 
 from yatzy.game import Game
 
+class FakeDie:
+    def __init__(self, values):
+        self.values = iter(values)
+
+    def randInt(self, a, b):
+        return next(self.values)
+
 
 def test_new_game_has_three_rolls_left():
     """A round starts with three rolls."""
