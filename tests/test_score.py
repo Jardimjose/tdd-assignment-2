@@ -30,14 +30,7 @@ def test_upper_categories_sum_only_dice_with_matching_value(face, category, coun
     "dice, expected",
     [
         ([2, 2, 5, 6, 3], 4),
-        pytest.param(
-            [2, 2, 3, 6, 6],
-            12,
-            marks=pytest.mark.xfail(
-                strict=True,
-                reason="bug: One pair sums lowerest pair, not the highest",
-            ),
-        ),
+        ([2, 2, 3, 6, 6], 12),
         ([5, 2, 1, 5, 5], 10),
         ([1, 2, 5, 6, 3], 0),
         ([2, 2, 2, 2, 6], 4),

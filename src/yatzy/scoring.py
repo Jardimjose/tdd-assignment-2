@@ -36,10 +36,13 @@ def score(category, dice):  # noqa: C901
     elif category == "Sixes":
         return n[6] * 6
     elif category == "One pair":
+        highest_value = 0
         for v in range(1, 7):
-            if n[v] >= 2:
-                return v * 2
-        return 0
+            if n[v] >= 2 and v > highest_value:
+                highest_value = v
+
+        return highest_value * 2
+
     elif category == "Two pairs":
         p = []
         for v in range(1, 7):
