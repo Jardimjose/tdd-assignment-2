@@ -70,3 +70,22 @@ def test_possible_score_after_a_roll_is_what_the_category_gives():
 
 def test_the_game_ends_after_15_rounds():
     pytest.skip("not written yet")
+
+
+# Sums and bonus
+
+
+def test_a_game_can_start_from_a_given_scorecard():
+    pytest.skip("not written yet")
+
+
+def test_the_upper_sum_adds_the_six_upper_categories():
+    pytest.skip("not written yet")
+
+
+def test_an_upper_sum_of_exactly_63_gives_the_bonus():
+    pytest.skip("not written yet")
+
+
+def test_an_upper_sum_of_62_gives_no_bonus():
+    pytest.skip("not written yet")
