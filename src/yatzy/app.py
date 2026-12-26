@@ -173,17 +173,7 @@ class YatzyApp(App):
         else:
             t.update_cell("Bonus", "score", "")
         t.update_cell("Total", "score", Text(str(tot), style="bold yellow"))
-        if self.game.turn > 15:
-            info = "Game over"
-        else:
-            info = (
-                "Round "
-                + str(self.game.turn)
-                + " of 15     Rolls "
-                + "● " * self.game.r
-                + "○ " * (3 - self.game.r)
-            )
-        self.query_one("#info", Static).update(info)
+        self.dispaly_round()
         self.query_one("#status", Static).update(self.game.msg)
 
     def display_dice(self):
@@ -206,3 +196,16 @@ class YatzyApp(App):
                 txt.append("     " + str(i + 1) + "     ", style="grey50")
             w.update(txt)
             w.set_class(self.game.h[i], "held")
+
+    def dispaly_round(self):
+        if self.game.turn > 15:
+            info = "Game over"
+        else:
+            info = (
+                "Round "
+                + str(self.game.turn)
+                + " of 15     Rolls "
+                + "● " * self.game.r
+                + "○ " * (3 - self.game.r)
+            )
+        self.query_one("#info", Static).update(info)
