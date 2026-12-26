@@ -147,25 +147,7 @@ class YatzyApp(App):
         self.action_score()
 
     def show(self):  # noqa: C901
-        for i in range(5):
-            w = self.query_one("#die" + str(i), Static)
-            txt = Text()
-            if self.game.h[i]:
-                st = "bold yellow"
-            elif self.game.d[i] == 0:
-                st = "grey50"
-            else:
-                st = "bold white"
-            txt.append("╭─────────╮\n", style=st)
-            for line in faces[self.game.d[i]]:
-                txt.append("│" + line + "│\n", style=st)
-            txt.append("╰─────────╯\n", style=st)
-            if self.game.h[i]:
-                txt.append("   HELD    ", style="bold black on yellow")
-            else:
-                txt.append("     " + str(i + 1) + "     ", style="grey50")
-            w.update(txt)
-            w.set_class(self.game.h[i], "held")
+        self.display_dice()
         t = self.query_one(DataTable)
         u = 0
         tot = 0
@@ -203,3 +185,24 @@ class YatzyApp(App):
             )
         self.query_one("#info", Static).update(info)
         self.query_one("#status", Static).update(self.game.msg)
+
+    def display_dice(self):
+        for i in range(5):
+            w = self.query_one("#die" + str(i), Static)
+            txt = Text()
+            if self.game.h[i]:
+                st = "bold yellow"
+            elif self.game.d[i] == 0:
+                st = "grey50"
+            else:
+                st = "bold white"
+            txt.append("╭─────────╮\n", style=st)
+            for line in faces[self.game.d[i]]:
+                txt.append("│" + line + "│\n", style=st)
+            txt.append("╰─────────╯\n", style=st)
+            if self.game.h[i]:
+                txt.append("   HELD    ", style="bold black on yellow")
+            else:
+                txt.append("     " + str(i + 1) + "     ", style="grey50")
+            w.update(txt)
+            w.set_class(self.game.h[i], "held")
