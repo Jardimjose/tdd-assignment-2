@@ -63,3 +63,10 @@ def test_no_possible_score_before_the_first_roll():
 
 def test_possible_score_after_a_roll_is_what_the_category_gives():
     pytest.skip("not written yet")
+
+
+# Rounds
+
+
+def test_the_game_ends_after_15_rounds():
+    pytest.skip("not written yet")
