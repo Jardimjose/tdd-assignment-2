@@ -56,3 +56,22 @@ def test_one_pair_sums_the_highest_pair(dice, expected):
 )
 def test_two_pairs_sum_two_pairs_of_different_faces(dice, expected):
     assert score("Two pairs", dice) == expected
+
+
+@pytest.mark.parametrize(
+    "category, dice, expected",
+    [
+        ("Three of a kind", [2, 2, 2, 3, 3], 6),
+        ("Three of a kind", [2, 2, 6, 6, 1], 0),
+        ("Three of a kind", [1, 2, 3, 4, 5], 0),
+        ("Three of a kind", [5, 5, 5, 5, 5], 15),
+        ("Three of a kind", [4, 5, 4, 4, 4], 12),
+        ("Four of a kind", [2, 3, 3, 3, 3], 12),
+        ("Four of a kind", [2, 2, 6, 6, 1], 0),
+        ("Four of a kind", [2, 2, 6, 6, 6], 0),
+        ("Four of a kind", [5, 5, 5, 5, 5], 20),
+        ("Four of a kind", [1, 2, 3, 4, 5], 0),
+    ],
+)
+def test_three_and_four_of_a_kind_sum_dice_of_same_face(category, dice, expected):
+    assert score(category, dice) == expected
