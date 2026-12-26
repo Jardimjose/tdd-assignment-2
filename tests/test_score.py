@@ -50,22 +50,8 @@ def test_one_pair_sums_the_highest_pair(dice, expected):
         ([1, 2, 1, 5, 5], 12),
         ([1, 2, 3, 4, 5], 0),
         ([1, 2, 5, 3, 3], 0),
-        pytest.param(
-            [2, 2, 2, 2, 2],
-            0,
-            marks=pytest.mark.xfail(
-                strict=True,
-                reason="bug: two pairs of same face should not be added up",
-            ),
-        ),
-        pytest.param(
-            [2, 2, 1, 2, 2],
-            0,
-            marks=pytest.mark.xfail(
-                strict=True,
-                reason="bug: two pairs of same face should not be added up",
-            ),
-        ),
+        ([2, 2, 2, 2, 2], 0),
+        ([2, 2, 1, 2, 2], 0),
     ],
 )
 def test_two_pairs_sum_two_pairs_of_different_faces(dice, expected):

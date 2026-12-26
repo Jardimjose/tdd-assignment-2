@@ -48,9 +48,7 @@ def score(category, dice):  # noqa: C901
         for v in range(1, 7):
             if n[v] >= 2:
                 p.append(v)
-            if n[v] >= 4:  # bug
-                p.append(v)
-        if len(p) >= 2:
+        if len(p) == 2:  # only 2 different faces
             return p[-1] * 2 + p[-2] * 2
         return 0
     elif category == "Three of a kind":

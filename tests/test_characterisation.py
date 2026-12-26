@@ -161,20 +161,7 @@ def test_a_roll_scored_as_chance(play):
         ([2, 2, 5, 5, 1], "Two pairs", 14),
         ([1, 1, 2, 4, 6], "Two pairs", 0),
         ([2, 2, 5, 5, 5], "Two pairs", 14),
-        pytest.param(
-            [
-                5,
-                5,
-                5,
-                5,
-                1,
-            ],
-            "Two pairs",
-            0,
-            marks=pytest.mark.xfail(
-                strict=True, reason="four of a kind counts as two pairs: 20, not 0"
-            ),
-        ),
+        ([5, 5, 5, 5, 1], "Two pairs", 0),
         ([2, 5, 5, 5, 3], "Three of a kind", 15),
         ([2, 3, 6, 6, 1], "Three of a kind", 0),
         ([4, 4, 4, 4, 5], "Three of a kind", 12),
