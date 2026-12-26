@@ -105,13 +105,7 @@ def test_small_and_large_straights_score_15_and_20(category, dice, expected):
         ([1, 2, 3, 3, 3], 0),
         ([1, 1, 1, 1, 3], 0),
         ([4, 2, 3, 5, 6], 0),
-        pytest.param(
-            [4, 4, 4, 4, 4],
-            0,
-            marks=pytest.mark.xfail(
-                strict=True, reason="Bug: Full House should not sums all 5 faces"
-            ),
-        ),
+        ([4, 4, 4, 4, 4], 0),
     ],
 )
 def test_full_house_sums_a_pair_and_three_of_a_kind(dice, expected):

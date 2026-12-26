@@ -70,7 +70,7 @@ def score(category, dice):  # noqa: C901
             return 20
         return 0
     elif category == "Full house":
-        if 3 in n and 2 in n or 5 in n:  # bug
+        if 3 in n and 2 in n:
             return sum(dice)
         return 0
     elif category == "Chance":

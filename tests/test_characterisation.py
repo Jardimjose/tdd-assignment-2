@@ -178,11 +178,10 @@ def test_a_roll_scored_as_chance(play):
         ([1, 1, 1, 1, 1], "Yatzy", 50),
         ([6, 1, 6, 1, 1], "Full house", 15),
         ([2, 3, 4, 5, 6], "Full house", 0),
-        pytest.param(
+        (
             [5, 5, 5, 5, 5],
             "Full house",
             0,
-            marks=pytest.mark.xfail(strict=True, reason="returns 25, expected 0"),
         ),
         ([4, 3, 3, 1, 3], "Chance", 14),
     ],
