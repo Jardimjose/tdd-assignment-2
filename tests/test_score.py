@@ -94,3 +94,25 @@ def test_three_and_four_of_a_kind_sum_dice_of_same_face(category, dice, expected
 )
 def test_small_and_large_straights_score_15_and_20(category, dice, expected):
     assert score(category, dice) == expected
+
+
+@pytest.mark.parametrize(
+    "dice, expected",
+    [
+        ([2, 2, 2, 3, 3], 12),
+        ([5, 2, 5, 2, 5], 19),
+        ([5, 3, 2, 2, 5], 0),
+        ([1, 2, 3, 3, 3], 0),
+        ([1, 1, 1, 1, 3], 0),
+        ([4, 2, 3, 5, 6], 0),
+        pytest.param(
+            [4, 4, 4, 4, 4],
+            0,
+            marks=pytest.mark.xfail(
+                strict=True, reason="Bug: Full House should not sums all 5 faces"
+            ),
+        ),
+    ],
+)
+def test_full_house_sums_a_pair_and_three_of_a_kind(dice, expected):
+    assert score("Full house", dice) == expected
