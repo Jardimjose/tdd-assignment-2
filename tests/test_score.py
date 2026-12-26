@@ -75,3 +75,22 @@ def test_two_pairs_sum_two_pairs_of_different_faces(dice, expected):
 )
 def test_three_and_four_of_a_kind_sum_dice_of_same_face(category, dice, expected):
     assert score(category, dice) == expected
+
+
+@pytest.mark.parametrize(
+    "category, dice, expected",
+    [
+        ("Small straight", [1, 2, 3, 4, 5], 15),
+        ("Small straight", [3, 5, 1, 4, 2], 15),
+        ("Small straight", [1, 1, 1, 1, 1], 0),
+        ("Small straight", [2, 3, 4, 5, 6], 0),
+        ("Small straight", [1, 2, 6, 4, 5], 0),
+        ("Large straight", [1, 2, 3, 4, 5], 0),
+        ("Large straight", [2, 3, 4, 5, 6], 20),
+        ("Large straight", [6, 3, 5, 2, 4], 20),
+        ("Large straight", [1, 2, 3, 4, 4], 0),
+        ("Large straight", [6, 6, 6, 6, 6], 0),
+    ],
+)
+def test_small_and_large_straights_score_15_and_20(category, dice, expected):
+    assert score(category, dice) == expected
