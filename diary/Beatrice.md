@@ -85,3 +85,28 @@ A few lines after each work session, newest entry at the bottom. Copy the templa
 
 **Commits:** df1ec0e, 7df1d1f
 
+
+## 2026-12-26: splitting show() and adding tests for the app
+
+**Phase:** 4
+
+**What I did:**
+- Created my branch `beatrice/app` and started on `show()` in `app.py`, which did too many things, trying to ensure that the single responsibility rule is followed.
+- Moved the dice drawing into `display_dice()` and the round info into `display_round()`.
+- Added two tests in `tests/test_ui.py`: one for "Game over" after the last round, and one that checks that the
+  Possible column is cleared after scoring.
+- Used Claude as an advisor for the steps and to check my code.
+
+**What we decided together, and why:**
+- Jose and I talked about where tests go: mine go in `test_ui.py` and test the app, not `game.py`, so it is easy to
+  see who wrote what. I reverted my `totals()` test because of this.
+- I opened an issue asking for `totals()` to work in the middle of a game, so that `show()` can use it.
+
+**What went wrong, and what I learned:**
+- When I moved the round info, one line was indented too far and "Game over" was no longer shown. All the tests
+  still passed, because none of them checked it.
+- I learned more about writing tests and the importance of writing tests before I write the code, even though I am tempted to just fix it.
+
+**Commits:** da210f3, ce578fc, cdf07be, 134b02e, 6665464, 85e3961, d00c01e
+
+
