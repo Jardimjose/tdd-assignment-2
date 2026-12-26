@@ -40,3 +40,33 @@ def test_upper_categories_sum_only_dice_with_matching_value(face, category, coun
 def test_one_pair_sums_the_highest_pair(dice, expected):
     # rule: the sum of the two dice of the highest pair.
     assert score("One pair", dice) == expected
+
+
+@pytest.mark.parametrize(
+    "dice, expected",
+    [
+        ([2, 2, 2, 3, 3], 10),
+        ([2, 2, 6, 6, 1], 16),
+        ([1, 2, 1, 5, 5], 12),
+        ([1, 2, 3, 4, 5], 0),
+        ([1, 2, 5, 3, 3], 0),
+        pytest.param(
+            [2, 2, 2, 2, 2],
+            0,
+            marks=pytest.mark.xfail(
+                strict=True,
+                reason="bug: two pairs of same face should not be added up",
+            ),
+        ),
+        pytest.param(
+            [2, 2, 1, 2, 2],
+            0,
+            marks=pytest.mark.xfail(
+                strict=True,
+                reason="bug: two pairs of same face should not be added up",
+            ),
+        ),
+    ],
+)
+def test_two_pairs_sum_two_pairs_of_different_faces(dice, expected):
+    assert score("Two pairs", dice) == expected
