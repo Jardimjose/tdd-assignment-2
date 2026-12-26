@@ -52,3 +52,14 @@ def test_scoring_a_category_moves_the_turn_on_by_one():
 
 def test_scoring_zero_points_is_a_sacrifice():
     pytest.skip("not written yet")
+
+
+# Possible score
+
+
+def test_no_possible_score_before_the_first_roll():
+    pytest.skip("not written yet")
+
+
+def test_possible_score_after_a_roll_is_what_the_category_gives():
+    pytest.skip("not written yet")
