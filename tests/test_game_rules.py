@@ -1,5 +1,7 @@
 """Unit tests of the rules in Game (scoring, rounds, sums and bonus), without the user interface."""
 
+import pytest
+
 # Test list:
 # Scoring a category:
 #   [ ] Scoring before the first roll is refused
@@ -19,3 +21,34 @@
 #   [ ] The upper sum adds the six upper categories
 #   [ ] An upper sum of exactly 63 gives the bonus (bug)
 #   [ ] An upper sum of 62 gives no bonus
+
+
+# Scoring a category
+
+
+def test_scoring_before_the_first_roll_is_refused():
+    pytest.skip("not written yet")
+
+
+def test_scoring_before_the_first_roll_shows_roll_the_dice_first():
+    pytest.skip("not written yet")
+
+
+def test_scoring_after_a_roll_is_accepted():
+    pytest.skip("not written yet")
+
+
+def test_a_category_can_be_scored_only_once():
+    pytest.skip("not written yet")
+
+
+def test_scoring_a_used_category_shows_that_it_is_already_used():
+    pytest.skip("not written yet")
+
+
+def test_scoring_a_category_moves_the_turn_on_by_one():
+    pytest.skip("not written yet")
+
+
+def test_scoring_zero_points_is_a_sacrifice():
+    pytest.skip("not written yet")
