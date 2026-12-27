@@ -2,6 +2,8 @@
 
 import random
 
+import pytest
+
 from yatzy.game import Game
 
 
@@ -221,3 +223,18 @@ def test_hold_with_index_above_four_is_refused():
 
     assert game.h == holds_before
     assert game.msg == "Choose a die from 1 to 5."
+
+
+@pytest.mark.xfail(strict=True, reason="bug: no message when rolling after the last round")
+def test_roll_after_last_round_is_refused():
+    game = Game()
+    game.turn = 16
+    game.r = 3
+    game.d = [1, 2, 3, 4, 5]
+    dice_before = list(game.d)
+
+    game.roll()
+
+    assert game.r == 3
+    assert game.d == dice_before
+    assert game.msg == "The game is over. Press n for a new game."
