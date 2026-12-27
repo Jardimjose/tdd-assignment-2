@@ -18,3 +18,23 @@ def test_possible_column_cleared_after_scoring(play):
     screen = play(dice, keys)
 
     assert all(screen.possible[category] == "" for category in CATEGORIES)
+
+
+def test_bonus_cleared_by_new_game(play):
+    """Tests that the earned bonus is cleared when starting a new game"""
+    dice = (
+        [1, 1, 1, 2, 6]  # Ones = 3
+        + [2, 2, 2, 3, 1]  # Twos = 6
+        + [3, 3, 3, 2, 5]  # Threes = 9
+        + [4, 4, 4, 5, 3]  # Fours = 12
+        + [5, 5, 5, 4, 2]  # Fives = 15
+        + [6, 6, 6, 6, 4]  # Sixes = 24: four sixes, so the sum goes above 63
+    )
+    keys = []
+    for category in ["Ones", "Twos", "Threes", "Fours", "Fives", "Sixes"]:
+        keys += roll() + choose(category)  # one roll and one score per round
+    keys.append("n")
+
+    screen = play(dice, keys)
+
+    assert screen.scores["Bonus"] == ""
