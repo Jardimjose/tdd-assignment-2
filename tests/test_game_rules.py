@@ -20,7 +20,7 @@ from yatzy.scoring import cats
 # Rounds:
 #   [x] The game ends after 15 rounds
 # Sums and bonus:
-#   [ ] A game can start from a given scorecard
+#   [x] A game can start from a given scorecard
 #   [ ] The upper sum adds the six upper categories
 #   [ ] An upper sum of exactly 63 gives the bonus (bug)
 #   [ ] An upper sum of 62 gives no bonus
@@ -147,7 +147,6 @@ def test_the_game_ends_after_15_rounds():
 # Sums and bonus
 
 
-@pytest.mark.xfail(strict=True, reason="Game cannot start from a given scorecard yet")
 def test_a_game_can_start_from_a_given_scorecard():
     """A test can start a game from a scorecard, without playing the rounds."""
     scorecard = {"Ones": 3, "Twos": 6}
