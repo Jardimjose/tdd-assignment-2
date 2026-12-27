@@ -110,3 +110,21 @@ def test_small_and_large_straights_score_15_and_20(category, dice, expected):
 )
 def test_full_house_sums_a_pair_and_three_of_a_kind(dice, expected):
     assert score("Full house", dice) == expected
+
+
+@pytest.mark.parametrize(
+    "dice, expected",
+    [
+        ([1, 2, 3, 4, 5], 15),  # small straight
+        ([2, 3, 4, 5, 6], 20),  # large straight
+        ([5, 2, 5, 2, 5], 19),
+        ([4, 3, 2, 1, 5], 15),
+        ([5, 4, 3, 3, 3], 18),  # threes
+        ([1, 2, 1, 2, 1], 7),  # full house
+        ([4, 3, 2, 1, 6], 16),
+        ([6, 6, 6, 6, 6], 30),  # yatzy
+        ([1, 1, 1, 1, 1], 5),
+    ],
+)
+def test_chance_sums_all_five_dice(dice, expected):
+    assert score("Chance", dice) == expected
