@@ -6,9 +6,7 @@ from yatzy.scoring import cats, score
 # duplicates, d, h, r
 class Game:
     def __init__(self):
-        self.d = [0, 0, 0, 0, 0]
-        self.h = [False, False, False, False, False]
-        self.r = 3
+        self.start_round()
         self.sc = {}
         self.turn = 1
         self.msg = ""
@@ -19,7 +17,9 @@ class Game:
         self.turn = 1
         self.msg = "A new game. Press space to roll the dice."
 
-    def start_round(self,):
+    def start_round(
+        self,
+    ):
         self.d = [0, 0, 0, 0, 0]
         self.h = [False, False, False, False, False]
         self.r = 3
