@@ -147,8 +147,14 @@ def test_the_game_ends_after_15_rounds():
 # Sums and bonus
 
 
+@pytest.mark.xfail(strict=True, reason="Game cannot start from a given scorecard yet")
 def test_a_game_can_start_from_a_given_scorecard():
-    pytest.skip("not written yet")
+    """A test can start a game from a scorecard, without playing the rounds."""
+    scorecard = {"Ones": 3, "Twos": 6}
+
+    game = Game(scorecard)
+
+    assert game.sc == scorecard
 
 
 def test_the_upper_sum_adds_the_six_upper_categories():
