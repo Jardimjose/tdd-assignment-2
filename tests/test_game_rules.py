@@ -10,7 +10,7 @@ from yatzy.game import Game
 #   [x] Scoring before the first roll shows "Roll the dice first."
 #   [x] Scoring after a roll is accepted (returns True)
 #   [x] A category can be scored only once
-#   [ ] Scoring a used category shows that it is already used
+#   [x] Scoring a used category shows that it is already used
 #   [ ] Scoring a category moves the turn on by one
 #   [ ] Scoring 0 points is a sacrifice
 # Possible score:
@@ -71,7 +71,15 @@ def test_a_category_can_be_scored_only_once():
 
 
 def test_scoring_a_used_category_shows_that_it_is_already_used():
-    pytest.skip("not written yet")
+    """A used category tells the player to choose another one."""
+    game = Game()
+    game.roll()
+    game.score_category("Chance")
+    game.roll()
+
+    game.score_category("Chance")
+
+    assert game.msg == "Chance is already used. Choose another category."
 
 
 def test_scoring_a_category_moves_the_turn_on_by_one():
