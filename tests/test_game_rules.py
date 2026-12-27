@@ -14,7 +14,7 @@ from yatzy.game import Game
 #   [x] Scoring a category moves the turn on by one
 #   [x] Scoring 0 points is a sacrifice
 # Possible score:
-#   [ ] No possible score before the first roll
+#   [x] No possible score before the first roll
 #   [ ] The possible score after a roll is what the category gives
 # Rounds:
 #   [ ] The game ends after 15 rounds
@@ -108,7 +108,12 @@ def test_scoring_zero_points_is_a_sacrifice():
 
 
 def test_no_possible_score_before_the_first_roll():
-    pytest.skip("not written yet")
+    """Before the first roll, no category has a possible score."""
+    game = Game()
+
+    possible = game.possible_score("Chance")
+
+    assert possible is None
 
 
 def test_possible_score_after_a_roll_is_what_the_category_gives():
