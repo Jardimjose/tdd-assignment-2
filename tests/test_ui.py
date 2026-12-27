@@ -49,3 +49,20 @@ def test_new_game_from_the_end_screen(play):
 
     assert screen.final is None
     assert "Round 1 of 15" in screen.info
+
+
+def test_end_screen_shows_bonus(play):
+    """Test that the end screen shows bonus"""
+    dice = (
+        [1, 1, 1, 2, 6]  # Ones = 3
+        + [2, 2, 2, 3, 1]  # Twos = 6
+        + [3, 3, 3, 2, 5]  # Threes = 9
+        + [4, 4, 4, 5, 3]  # Fours = 12
+        + [5, 5, 5, 4, 2]  # Fives = 15
+        + [6, 6, 6, 6, 4]  # Sixes = 24: four sixes, so the sum goes above 63
+        + [1, 2, 3, 5, 5] * 9
+    )
+    keys = play_whole_game()
+    screen = play(dice, keys)
+
+    assert screen.details == "Upper section: 69   Bonus: yes, 50 points"
