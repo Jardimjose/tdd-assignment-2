@@ -7,7 +7,7 @@ from yatzy.game import Game
 # Test list:
 # Scoring a category:
 #   [x] Scoring before the first roll is refused
-#   [ ] Scoring before the first roll shows "Roll the dice first."
+#   [x] Scoring before the first roll shows "Roll the dice first."
 #   [ ] Scoring after a roll is accepted (returns True)
 #   [ ] A category can be scored only once
 #   [ ] Scoring a used category shows that it is already used
@@ -39,7 +39,12 @@ def test_scoring_before_the_first_roll_is_refused():
 
 
 def test_scoring_before_the_first_roll_shows_roll_the_dice_first():
-    pytest.skip("not written yet")
+    """Before the first roll, the player is told to roll the dice first."""
+    game = Game()
+
+    game.score_category("Chance")
+
+    assert game.msg == "Roll the dice first."
 
 
 def test_scoring_after_a_roll_is_accepted():
