@@ -120,18 +120,32 @@ A few lines after each work session, newest entry at the bottom. Copy the templa
   because it is no longer too complex.
 - Merged `development` into my branch, to get Chrispine's fix of `totals()`.
 - Changed `display_scorecard()` to use `Game.totals()`, so the app no longer adds up the points or decides the bonus.
+- Tested the end screen: `n` starts a new game, an earned bonus is shown, and each message appears at the right
+  score limit.
+- Used `parametrize` to run one test with five totals, and `monkeypatch` to replace `totals()`, so that I could
+  choose the total.
 - Used Claude as an advisor for the steps and to check my code.
 
 **What we decided together, and why:**
-- the merge of the branches was spoken about today. to say that their branches are ready for the merge. for the previous request that I had with the `game.totals()`
+- We talked about the merge today: Chrispine's fix of `game.totals()`, which I had asked for, was ready and merged.
+  I wanted `show()` to use `Game.totals()` instead of counting by itself, and for that `totals()` also had to work
+  in the middle of the game.
 
 **What went wrong, and what I learned:**
 - My first bonus test passed for the wrong reason: `n` was pressed inside the loop, so the bonus was never earned.
-  This taught me that a passing test doesnt prove anything until you know why it passes.
-   so with that said 1. I must make sure that the starting situation really happends. I did this by removing the n away and then the test failed and gave me '50'.
-   2. actuallty seeing that the test fails at least once. if the test doesnt fail then that means that there is no protection. the red and green is great way to show this.
+  This taught me that a passing test doesn't prove anything until you know why it passes. So with that said:
+  1. I must make sure that the starting situation really happens. I did this by removing the `n`, and then the test
+     failed and gave me '50'.
+  2. I must actually see the test fail at least once. If the test can't fail, then there is no protection. Red and
+     green is a great way to show this.
 - When I removed the adding-up, I deleted an `if` line too many, and Python could not read the file.
-  by me removing the if statement python was unable to test the totals and i saw that the game was saving duplicate totals and not clearing them, becasue i had a total that was adding those points to cause a duplication. 
+  The game could not start until I put the `if` back. I also had to remove the last line that added to the total,
+  because `totals()` had already added up the points and they would have been counted twice.
+  If I find that I have deleted the wrong lines, I need to undo my actions, put them back and re-run the tests.
+- I tested the end screen messages right at the limits, for example 250 and not 270.
+  I did that because it is easy to confuse `>` and `>=`. It's best to take the lowest number that gives the message,
+  in this case 250. If the sign is changed to `>`, the wrong message is shown and the test fails. That distinction is
+  important, so that the wrong message is not shown for a total.
 
-**Commits:** a082139, 6b428ca, d755c2a, 5d94c9b, 1e90dda
+**Commits:** a082139, 6b428ca, d755c2a, 5d94c9b, 1e90dda, c89c1cc, a52b791, 6737bcd
 
