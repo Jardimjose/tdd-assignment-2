@@ -3,6 +3,7 @@ import random
 from yatzy.scoring import cats, score
 
 
+# duplicates, d, h, r
 class Game:
     def __init__(self):
         self.d = [0, 0, 0, 0, 0]
@@ -13,12 +14,15 @@ class Game:
         self.msg = ""
 
     def new_game(self):
-        self.d = [0, 0, 0, 0, 0]
-        self.h = [False, False, False, False, False]
-        self.r = 3
+        self.start_round()
         self.sc = {}
         self.turn = 1
         self.msg = "A new game. Press space to roll the dice."
+
+    def start_round(self,):
+        self.d = [0, 0, 0, 0, 0]
+        self.h = [False, False, False, False, False]
+        self.r = 3
 
     def roll(self, rng=random):
         if self.r == 0:
@@ -66,9 +70,7 @@ class Game:
             self.msg = c + ": " + str(p) + " points."
         # new turn
         self.turn = self.turn + 1
-        self.r = 3
-        self.h = [False, False, False, False, False]
-        self.d = [0, 0, 0, 0, 0]
+        self.start_round()
         return True
 
     def totals(self):
