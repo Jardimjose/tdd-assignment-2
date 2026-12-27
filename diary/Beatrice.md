@@ -109,4 +109,29 @@ A few lines after each work session, newest entry at the bottom. Copy the templa
 
 **Commits:** da210f3, ce578fc, cdf07be, 134b02e, 6665464, 85e3961, d00c01e
 
+## 2026-12-27: finishing the split of show() and using totals()
+
+**Phase:** 4
+
+**What I did:**
+- Added a test in `tests/test_ui.py` that a new game clears an earned bonus. No other test checked this.
+- Checked the test by breaking the code on purpose: it failed with '50', so it catches the mistake.
+- Moved the scorecard part of `show()` into `display_scorecard()`, and removed the `# noqa: C901` from `show()`,
+  because it is no longer too complex.
+- Merged `development` into my branch, to get Chrispine's fix of `totals()`.
+- Changed `display_scorecard()` to use `Game.totals()`, so the app no longer adds up the points or decides the bonus.
+- Used Claude as an advisor for the steps and to check my code.
+
+**What we decided together, and why:**
+- the merge of the branches was spoken about today. to say that their branches are ready for the merge. for the previous request that I had with the `game.totals()`
+
+**What went wrong, and what I learned:**
+- My first bonus test passed for the wrong reason: `n` was pressed inside the loop, so the bonus was never earned.
+  This taught me that a passing test doesnt prove anything until you know why it passes.
+   so with that said 1. I must make sure that the starting situation really happends. I did this by removing the n away and then the test failed and gave me '50'.
+   2. actuallty seeing that the test fails at least once. if the test doesnt fail then that means that there is no protection. the red and green is great way to show this.
+- When I removed the adding-up, I deleted an `if` line too many, and Python could not read the file.
+  by me removing the if statement python was unable to test the totals and i saw that the game was saving duplicate totals and not clearing them, becasue i had a total that was adding those points to cause a duplication. 
+
+**Commits:** a082139, 6b428ca, d755c2a, 5d94c9b, 1e90dda
 
