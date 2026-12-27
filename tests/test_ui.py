@@ -1,4 +1,7 @@
+import pytest
+
 from helper import CATEGORIES, choose, play_whole_game, roll
+from yatzy.game import Game
 
 
 def test_end_of_game(play):
@@ -66,3 +69,22 @@ def test_end_screen_shows_bonus(play):
     screen = play(dice, keys)
 
     assert screen.details == "Upper section: 69   Bonus: yes, 50 points"
+
+
+@pytest.mark.parametrize(
+    "total, verdict",
+    [
+        (300, "Outstanding! A score for the wall."),
+        (250, "Very good! The dice liked you."),
+        (200, "Good game."),
+        (150, "Not bad. The dice were against you."),
+        (149, "Better luck next time."),
+    ],
+)
+def test_output_message_for_total(play, monkeypatch, total, verdict):
+    """Test the verdict/output message of various total ranges"""
+    monkeypatch.setattr(Game, "totals", lambda self: (total, 0, False))
+    dice = [1, 2, 3, 4, 5] * 15
+    keys = play_whole_game()
+    screen = play(dice, keys)
+    assert screen.verdict == verdict
