@@ -2,8 +2,6 @@
 
 import random
 
-import pytest
-
 from yatzy.game import Game
 
 
@@ -201,7 +199,6 @@ def test_only_unheld_dice_change_with_a_given_generator():
     assert game.r == 1
 
 
-@pytest.mark.xfail(reason="Game.hold() does not yet refuse negative indices or set a message")
 def test_hold_with_negative_index_is_refused():
     game = Game()
     game.r = 2

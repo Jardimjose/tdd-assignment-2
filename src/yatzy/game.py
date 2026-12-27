@@ -45,6 +45,8 @@ class Game:
             self.msg = "Roll the dice first."
         elif self.r == 0:
             self.msg = "No rolls left: choose a category."
+        elif i < 0:
+            self.msg = "Choose a die from 1 to 5."
         else:
             self.h[i] = not self.h[i]
             self.msg = ""
