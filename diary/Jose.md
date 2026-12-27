@@ -168,3 +168,30 @@ A few lines after each work session, newest entry at the bottom. Copy the templa
 - `test_roll_uses_the_given_random_generator` failed at first (as expected on red) because `Game.roll()` didn't take a generator parameter yet, and I had to double-check the monkeypatch target path for `score` in the scoring reset test.
 
 **Commits:** 02e97ec, 394d83d, 85c48ca, 18c457e, 127a222, 4cc59ba, c26384e, 3df30b7, 4bea884, 7705eb5
+
+
+## 27 December: edge-case tests and game-over message in Game
+
+**Phase:** 4
+
+**What I did:**
+- Added red-green unit tests for out-of-range indices in `Game.hold()`:
+  - `test_hold_with_negative_index_is_refused` (started with `@pytest.mark.xfail`, then added the check)
+  - `test_hold_with_index_above_four_is_refused` (added bounds check)
+- Added `test_roll_after_last_round_is_refused` (started with `@pytest.mark.xfail`) and moved the `self.turn > 15` check to the top of `Game.roll()`.
+- Updated `Game.hold()` to refuse an index when `i < 0 or i >= len(self.h)`, with `"Choose a die from 1 to 5."`.
+- Updated `Game.roll()` to set `"The game is over. Press n for a new game."` when `self.turn > 15`.
+- Refactored the repeated resetting of `d`, `r`, and `h` across `__init__`, `score_category`, and `new_game` into a helper method so the code is cleaner and less duplicated.
+
+**What we decided together, and why:**
+- Refusing invalid hold indices with a short message prevents silent negative indexing bugs (like `-1` toggling the last die) and avoids `IndexError` crashes while letting the player know what happened.
+- Checking `self.turn > 15` before `self.r == 0` in `Game.roll()` makes the order easier to read: first if the game is over, then if there are rolls left. It was not what fixed the bug, since the rolls are already back to 3 after the last score. The fix was adding the message.
+
+**What I learned:**
+- Using `@pytest.mark.xfail` for the red step makes it easy to document missing behavior before fixing it—and dropping it cleanly confirms the test is green instead of `XPASS`.
+- Characterisation tests and new behavior changes should stay in separate commits/tests so it's clear what was existing behavior vs. a bug fix.
+
+**What went wrong:**
+- `test_roll_after_last_round_is_refused` was never really red at first. It only checked the dice and the rolls, which already stayed the same, and not the missing message. With `strict=True` pytest reported the pass as a failure (`XPASS`), so it looked red. I added the message assert and redid the RED commit.
+
+**Commits:** 4f2e509, 270f25e, 5d8d466, 4ab8c38, 46901a3, e4d0e17, 0ecc793, 3183935, 3de0889
