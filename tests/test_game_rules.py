@@ -3,6 +3,7 @@
 import pytest
 
 from yatzy.game import Game
+from yatzy.scoring import cats
 
 # Test list:
 # Scoring a category:
@@ -17,7 +18,7 @@ from yatzy.game import Game
 #   [x] No possible score before the first roll
 #   [x] The possible score after a roll is what the category gives
 # Rounds:
-#   [ ] The game ends after 15 rounds
+#   [x] The game ends after 15 rounds
 # Sums and bonus:
 #   [ ] A game can start from a given scorecard
 #   [ ] The upper sum adds the six upper categories
@@ -131,7 +132,16 @@ def test_possible_score_after_a_roll_is_what_the_category_gives():
 
 
 def test_the_game_ends_after_15_rounds():
-    pytest.skip("not written yet")
+    """After 15 rounds, every category is used and no more rolls are allowed."""
+    game = Game()
+    for category in cats:
+        game.roll()
+        game.score_category(category)
+
+    game.roll()
+
+    assert game.turn == 16
+    assert game.r == 3
 
 
 # Sums and bonus
