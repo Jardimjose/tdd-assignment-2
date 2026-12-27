@@ -128,3 +128,22 @@ def test_full_house_sums_a_pair_and_three_of_a_kind(dice, expected):
 )
 def test_chance_sums_all_five_dice(dice, expected):
     assert score("Chance", dice) == expected
+
+
+@pytest.mark.parametrize(
+    "dice, expected",
+    [
+        ([1, 2, 3, 4, 5], 0),
+        ([2, 3, 4, 5, 6], 0),
+        ([5, 2, 5, 2, 5], 0),
+        ([5, 2, 5, 5, 5], 0),
+        ([1, 1, 1, 1, 1], 50),
+        ([2, 2, 2, 2, 2], 50),
+        ([3, 3, 3, 3, 3], 50),
+        ([4, 4, 4, 4, 4], 50),
+        ([5, 5, 5, 5, 5], 50),
+        ([6, 6, 6, 6, 6], 50),
+    ],
+)
+def test_yatzy_scores_50_when_five_of_a_kind(dice, expected):
+    assert score("Yatzy", dice) == expected
