@@ -2,6 +2,8 @@
 
 import random
 
+import pytest
+
 from yatzy.game import Game
 
 
@@ -209,3 +211,16 @@ def test_hold_with_negative_index_is_refused():
 
     assert game.h == holds_before
     assert game.msg == "Choose a die from 1 to 5."
+
+
+@pytest.mark.xfail(strict=True, raises=IndexError, reason="bug: hold(5) raises IndexError")
+def test_hold_with_index_above_four_is_refused():
+    game = Game()
+    game.r = 2
+    game.h = [False, False, False, False, False]
+    holds_before = list(game.h)
+
+    game.hold(5)
+
+    assert game.h == holds_before
+    assert game.msg == "Invalid die: choose 1-5."
