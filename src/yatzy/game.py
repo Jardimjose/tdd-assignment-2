@@ -25,10 +25,11 @@ class Game:
         self.r = 3
 
     def roll(self, rng=random):
+        if self.turn > 15:
+            self.msg = "The game is over. Press n for a new game."
+            return
         if self.r == 0:
             self.msg = "No rolls left: choose a category and press enter."
-            return
-        if self.turn > 15:  # check that
             return
         for i in range(5):
             if not self.h[i]:
