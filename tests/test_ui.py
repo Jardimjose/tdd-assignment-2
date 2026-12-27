@@ -38,3 +38,14 @@ def test_bonus_cleared_by_new_game(play):
     screen = play(dice, keys)
 
     assert screen.scores["Bonus"] == ""
+
+
+def test_new_game_from_the_end_screen(play):
+    """Tests that at the end of the game a player can start a new game"""
+    dice = [1, 2, 3, 4, 5] * 15
+    keys = play_whole_game()
+    keys.append("n")
+    screen = play(dice, keys)
+
+    assert screen.final is None
+    assert "Round 1 of 15" in screen.info
