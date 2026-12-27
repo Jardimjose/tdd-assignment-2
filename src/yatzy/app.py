@@ -146,7 +146,7 @@ class YatzyApp(App):
     def on_data_table_row_selected(self, event):
         self.action_score()
 
-    def show(self):  # noqa: C901
+    def show(self):
         self.display_dice()
         self.display_scorecard()
         self.display_round()
