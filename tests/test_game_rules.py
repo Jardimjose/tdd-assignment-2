@@ -12,7 +12,7 @@ from yatzy.game import Game
 #   [x] A category can be scored only once
 #   [x] Scoring a used category shows that it is already used
 #   [x] Scoring a category moves the turn on by one
-#   [ ] Scoring 0 points is a sacrifice
+#   [x] Scoring 0 points is a sacrifice
 # Possible score:
 #   [ ] No possible score before the first roll
 #   [ ] The possible score after a roll is what the category gives
@@ -93,7 +93,15 @@ def test_scoring_a_category_moves_the_turn_on_by_one():
 
 
 def test_scoring_zero_points_is_a_sacrifice():
-    pytest.skip("not written yet")
+    """A category that gives 0 points is scored as a sacrifice."""
+    game = Game()
+    game.roll()
+    game.d = [1, 2, 3, 4, 6]
+
+    game.score_category("Yatzy")
+
+    assert game.sc["Yatzy"] == 0
+    assert game.msg == "Yatzy: 0 points. A sacrifice."
 
 
 # Possible score
