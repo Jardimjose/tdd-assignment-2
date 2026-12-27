@@ -188,15 +188,11 @@ class YatzyApp(App):
 
     def display_scorecard(self):
         t = self.query_one(DataTable)
-        u = 0
-        tot = 0
+        tot, u, bonus = self.game.totals()
         for c in cats:
             if c in self.game.sc:
                 t.update_cell(c, "score", Text(str(self.game.sc[c]), style="bold"))
                 t.update_cell(c, "possible", "")
-                tot = tot + self.game.sc[c]
-                if c in cats[:6]:
-                    u = u + self.game.sc[c]
             else:
                 t.update_cell(c, "score", "")
                 p = self.game.possible_score(c)
@@ -206,9 +202,8 @@ class YatzyApp(App):
                     t.update_cell(c, "possible", "")
         t.update_cell("Sum", "score", Text(str(u), style="bold"))
         t.update_cell("Sum", "possible", Text(str(u) + "/63", style="grey50"))
-        if u > 63:
+        if bonus:
             t.update_cell("Bonus", "score", Text("50", style="bold green"))
-            tot = tot + 50
         else:
             t.update_cell("Bonus", "score", "")
         t.update_cell("Total", "score", Text(str(tot), style="bold yellow"))
