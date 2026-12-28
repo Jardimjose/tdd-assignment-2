@@ -5,9 +5,9 @@ from yatzy.scoring import cats, score
 
 # duplicates, d, h, r
 class Game:
-    def __init__(self):
+    def __init__(self, scorecard=None):
         self.start_round()
-        self.sc = {}
+        self.sc = dict(scorecard or {})
         self.turn = 1
         self.msg = ""
 
@@ -79,7 +79,7 @@ class Game:
     def totals(self):
         u = 0
         for x in cats[:6]:
-            u = u + self.sc[x]
+            u = u + self.sc.get(x, 0)
         tot = 0
         for x in self.sc:
             tot = tot + self.sc[x]
