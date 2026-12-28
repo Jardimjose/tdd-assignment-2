@@ -79,3 +79,9 @@ def score(category, dice):  # noqa: C901
         if 5 in n:  # is this bug?
             return 50
         return 0
+
+
+def upper_section_bonus(total):
+    if total >= 63:
+        return 50
+    return 0

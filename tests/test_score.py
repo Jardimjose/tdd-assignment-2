@@ -2,7 +2,7 @@
 
 import pytest
 
-from yatzy.scoring import score
+from yatzy.scoring import score, upper_section_bonus
 
 
 @pytest.mark.parametrize(
@@ -149,3 +149,18 @@ def test_chance_sums_all_five_dice(dice, expected):
 )
 def test_yatzy_scores_50_when_five_of_a_kind(dice, expected):
     assert score("Yatzy", dice) == expected
+
+
+@pytest.mark.parametrize(
+    "total, expected",
+    [
+        (0, 0),
+        (52, 0),
+        (62, 0),
+        (63, 50),
+        (64, 50),
+        (75, 50),
+    ],
+)
+def test_upper_section_give_bonus_when_accumulated_points_reach_63(total, expected):
+    assert upper_section_bonus(total) == expected
