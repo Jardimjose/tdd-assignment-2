@@ -1,6 +1,6 @@
 import random
 
-from yatzy.scoring import cats, score
+from yatzy.scoring import cats, score, upper_section_bonus
 
 
 # duplicates, d, h, r
@@ -84,9 +84,9 @@ class Game:
         for x in self.sc:
             tot = tot + self.sc[x]
         # bonus if 63 or more
-        if u > 63:  # bug / state that 63 is the max score to get the bonus
-            tot = tot + 50
-        return tot, u, u > 63
+        bonus = upper_section_bonus(u)
+        tot = tot + bonus
+        return tot, u, bonus > 0
 
     def old_bonus(self):  # bug?
         u = 0

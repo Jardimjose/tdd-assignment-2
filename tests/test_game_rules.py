@@ -1,7 +1,5 @@
 """Unit tests of the rules in Game (scoring, rounds, sums and bonus), without the user interface."""
 
-import pytest
-
 from yatzy.game import Game
 from yatzy.scoring import cats
 
@@ -22,7 +20,7 @@ from yatzy.scoring import cats
 # Sums and bonus:
 #   [x] A game can start from a given scorecard
 #   [x] The upper sum adds the six upper categories
-#   [ ] An upper sum of exactly 63 gives the bonus (bug)
+#   [x] An upper sum of exactly 63 gives the bonus (bug)
 #   [X] An upper sum of 62 gives no bonus
 
 
@@ -174,7 +172,6 @@ def test_the_upper_sum_adds_the_six_upper_categories():
     assert upper == 21
 
 
-@pytest.mark.xfail(strict=True, reason="bug: an upper sum of exactly 63 gives no bonus")
 def test_an_upper_sum_of_exactly_63_gives_the_bonus():
     """An upper sum of exactly 63 gives the bonus of 50."""
     scorecard = {
