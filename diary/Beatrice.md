@@ -149,3 +149,30 @@ A few lines after each work session, newest entry at the bottom. Copy the templa
 
 **Commits:** a082139, 6b428ca, d755c2a, 5d94c9b, 1e90dda, c89c1cc, a52b791, 6737bcd
 
+## 2026-12-28: merging my work and splitting action_score()
+
+**Phase:** 4
+
+**What I did:**
+- Merged `development` into my branch and opened pull request #6, with the split of `show()` and the UI tests.
+  Jose merged it.
+- Opened an issue for the group about the rule numbers that are written in both `app.py` and `game.py`.
+- Checked that the tests protect `action_score()` by breaking it on purpose: I changed row 17 to 16.
+- Moved the part that finds the category for a row into `category_selected()`. It returns `None` for a sum row.
+- Removed the `# noqa` from `action_score()`. It was the last one in `app.py`.
+- Used Claude as an advisor for the steps and to check my code.
+
+**What we decided together, and why:**
+- No decisions have been taken yet, but I opened an issue on GitHub for the group to talk about the main numbers in
+  the game.
+
+**What went wrong, and what I learned:**
+- My first version of `category_selected()` had mistakes, but all the tests were green. The new method was not called
+  by `action_score()`. The application was still using the original code, meaning the tests were not executing the new
+  method. This means that passing tests do not mean that newly written code is correct. When `action_score()` started
+  using the method, 58 tests went red and showed me what was wrong.
+- I started cleaning up my code and then was reminded by Claude that it is not time to clean up the code yet. I needed
+  to keep the original behaviour while I extracted the method. This made it easier to identify whether failures were
+  caused by moving the code or by changes to the logic.
+
+**Commits:** e427123, 9af5cb3
