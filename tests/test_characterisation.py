@@ -276,7 +276,7 @@ def test_bonus_at_exactly_63(play):
     )
 
     assert screen.scores["Sum"] == "63"
-    assert screen.scores["Bonus"] == ""  # Bug: bonus not awarded
+    assert screen.scores["Bonus"] == "50"  # 63 or more gives the bonus
 
 
 def test_bonus_is_given_above_63(play):

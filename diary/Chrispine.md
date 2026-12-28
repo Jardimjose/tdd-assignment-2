@@ -116,8 +116,7 @@ A few lines after each work session, newest entry at the bottom. Copy the templa
 - I compared my planned tests with Jose's tests to avoid unnecessary duplication and ensure that our tests complement
   each other.
 
-- We also discussed the correct order of the TDD process and
-  agreed to follow the Red-Green-Refactor cycle.
+- We also discussed the correct order of the TDD process and agreed to follow the Red-Green-Refactor cycle.
 
 **What went wrong, and what I learned:**
 
@@ -128,5 +127,103 @@ A few lines after each work session, newest entry at the bottom. Copy the templa
 
 - I also gained a better understanding of the difference between fixing a bug and refactoring code. A bug fix changes incorrect behaviour, while refactoring improves the code structure without changing its behaviour.
 
-**Commits:** `0c28f98`, `0fc0a9c`, `a5d09df`, `fceb6b7`,
-`e416cd2`, `0ecf11c`
+**Commits:** `0c28f98`, `0fc0a9c`, `a5d09df`, `fceb6b7`,`e416cd2`, `0ecf11c`
+
+## 2026-12-27: Game rules testing and scorecard initialisation
+
+**Phase:** 4
+
+**What I did:**
+
+- I continued working on the test skeletons that I created the previously. I implemented some unit tests, committing
+  each test individually and updating my test checklist.
+
+- The tests covered the following areas:
+  - **Scoring a category:** Seven tests covering scoring before and after rolling, duplicate category selection,
+    error messages, turn progression and sacrificing a category with zero points.
+  - **Possible score:** Two tests verifying the possible score before and after rolling the dice.
+  - **Game rounds:** One test verifying that the game ends after 15 rounds.
+
+- I introduced a new feature using TDD that allows a game to be initialised with an existing scorecard through
+  `Game(scorecard=None)`.
+
+- I first wrote a failing test and marked it with `xfail`. I then modified the `Game.__init__()` method to support the new      feature. This makes it easier to test score totals and bonuses without having to play all 15 rounds.
+
+**What we decided together, and why:**
+
+- Jose and I agreed that I should complete my tests before he merges my branch into his and begins refactoring.
+  Since we both work on `game.py`, this reduces the risk of merge conflicts.
+
+- We continued using separate test files to avoid unnecessary conflicts and overlapping responsibilities.
+
+- I decided to complete my tests before refactoring so that the existing behaviour is protected by the tests
+  when changes are made to the code.
+
+**What went wrong, and what I learned:**
+
+- Most of my tests passed on the first attempt. I learned that these are characterisation tests, which document
+  existing behaviour and help detect unintended changes during refactoring.
+
+- I learned that assigning predetermined dice values to `game.d` makes the tests predictable and prevents random
+  dice results from affecting the expected outcomes.
+
+- I also understood the importance of testing one behaviour at a time. This makes it easier to identify
+  the specific problem when a test fails.
+
+- I encountered a Git issue where my Green commit had not been pushed to the remote repository. The message stating
+  that my branch was ahead by one commit helped me identify the problem, which I resolved by pushing again.
+
+**Commits:** `704e233`, `ca6236d`, `fb3d70c`, `b6db088`,`2a86bfa`, `3b9d121`, `308abff`, `0fd9bb0`, `b3f57e7`,
+`2f94729`, `6e68853`, `2d24160`
+
+## 2026-12-28: Score calculations, bonus testing and pull requests
+
+**Phase:** 4
+
+**What I did:**
+
+- I created pull request #4 to merge my game rules tests and the scorecard initialisation feature into the `development`
+  branch. The pull request was successfully merged.
+
+- I reviewed Jose's pull request #5, which included the `start_round()` method and new messages for holding and
+  game-over situations. I approved the pull request after providing feedback on an unnecessary comment and method
+  formatting.
+
+- I implemented the remaining three unit tests using a game initialised with an existing scorecard:
+  - Verifying that the upper section total includes only the six upper categories.
+  - Verifying that a score of exactly 63 qualifies for the bonus (first as a red test with `xfail`).
+  - Verifying that a score of 62 does not qualify for the bonus.
+
+- I identified and fixed a boundary-condition bug in the `totals()` method. Instead of calculating the bonus using
+  the condition `u > 63`, the method now uses Julia's `upper_section_bonus()` function.
+
+- I removed the `xfail` marker and updated the existing characterisation test to reflect the corrected behaviour.
+
+- I merged the latest changes from `development` into my branch before creating pull requests and opened a new
+  pull request for the bonus-related changes.
+
+**What we decided together, and why:**
+
+- We agreed that the bonus calculation rule should be implemented in `scoring.py`, while `game.py` should use
+  the result when calculating the total score. This reduces duplication and improves separation of responsibilities.
+
+- Following Beatrice's issue #7, we agreed on Discord to replace duplicated numerical values with named constants:
+  `BONUS_LIMIT` and `BONUS` in `scoring.py`, and `ROUNDS` and `ROLLS` in `game.py`. Julia's `scoring.py` still uses
+  the lowercase names `bonus_limit` and `bonus`, so they will be renamed to match.
+
+**What went wrong, and what I learned:**
+
+- I discovered that the bonus rule was duplicated in `app.py` and `game.py`. I learned that maintaining the
+  same rule in multiple places can cause inconsistent behaviour and make maintenance more difficult.
+
+- The boundary tests for scores of 62 and 63 helped me understand the importance of testing values immediately
+  below and exactly at a specified limit.
+
+- I experienced difficulties using Vim during a Git merge. I learned that `git merge --no-edit` can complete a merge
+  that requires a merge commit without opening the editor.
+
+- I also learned that a pull request includes the changes between its source and target branches, rather than only
+  an individual test. After a pull request has been merged, additional changes can be submitted through a new pull
+  request.
+
+**Commits:** `ac0a76b`, `cf2b4ed`, `4f968ab`, `b545d1a`
