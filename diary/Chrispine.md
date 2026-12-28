@@ -87,3 +87,46 @@ A few lines after each work session, newest entry at the bottom. Copy the templa
 - Several of us edited `app.py` at the same time during the split, so `git pull` before each step was important.
 
 **Commits:** 4d5f834, 518873a, 54f12dc
+
+## 2026-12-26: Bug fixing and preparation of game rules tests
+
+**Phase:** 4
+
+**What I did:**
+
+- I worked on Beatrice's issue #2, where the `totals()` method raised a `KeyError` when the upper section had not yet been scored. I created the branch `chrispine/fix-totals` from Beatrice's branch `beatrice/app`, so her red test was already there, and fixed the problem by replacing `self.sc[x]` with `self.sc.get(x, 0)`. I then removed the `xfail` marker and created pull request #3.
+
+- I started working on my assigned part of the Yatzy project, which focuses on the game rules. These include category
+  scoring, possible scores, game rounds, score totals and bonuses.
+
+- I created a separate branch, `chrispine/game-rules`, and prepared a test checklist covering the different behaviours
+  that I intend to test.
+
+- I created the skeletons for all 14 planned unit tests in `tests/test_game_rules.py`, committing them separately
+  according to their respective topics.
+
+**What we decided together, and why:**
+
+- Jose and I divided the responsibilities of the game module. Jose is responsible for dice-related functionality, while
+  I am responsible for testing the game rules.
+
+- We decided to use separate test files to reduce the possibility of merge conflicts when working independently
+  on different branches.
+
+- I compared my planned tests with Jose's tests to avoid unnecessary duplication and ensure that our tests complement
+  each other.
+
+- We also discussed the correct order of the TDD process and
+  agreed to follow the Red-Green-Refactor cycle.
+
+**What went wrong, and what I learned:**
+
+- I encountered a challenge involving Git branch tracking. Because the branch `chrispine/fix-totals` was made from `beatrice/app`, it tracked her branch, and a plain `git push` could have pushed onto it. I pushed with `git push -u origin chrispine/fix-totals` instead, and learned the importance of setting the correct upstream branch when creating and pushing a new branch.
+
+- While fixing Beatrice's issue, I learned how the dictionary method `.get()` can provide a default value when a key
+  does not exist, preventing unnecessary exceptions.
+
+- I also gained a better understanding of the difference between fixing a bug and refactoring code. A bug fix changes incorrect behaviour, while refactoring improves the code structure without changing its behaviour.
+
+**Commits:** `0c28f98`, `0fc0a9c`, `a5d09df`, `fceb6b7`,
+`e416cd2`, `0ecf11c`
