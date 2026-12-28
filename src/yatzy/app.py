@@ -126,22 +126,27 @@ class YatzyApp(App):
         self.game.hold(i)
         self.show()
 
-    def action_score(self):  # noqa:C901
+    def action_score(self):
         t = self.query_one(DataTable)
         row = t.cursor_row
-        if row < 6:
-            c = cats[row]
-        elif row == 6 or row == 7 or row == 17:
+        c = self.category_selected(row)
+        if c is None:
             self.game.msg = "Choose a category, not a sum."  # bug?
             self.show()
             return
-        else:
-            c = cats[row - 2]
+
         scored = self.game.score_category(c)
         self.show()
         if scored and self.game.turn > 15:  # bug?
             tot, u, bonus = self.game.totals()
             self.push_screen(EndScreen(tot, u, bonus))
+
+    def category_selected(self, row):
+        if row < 6:
+            return cats[row]
+        elif row == 6 or row == 7 or row == 17:
+            return None
+        return cats[row - 2]
 
     def on_data_table_row_selected(self, event):
         self.action_score()
