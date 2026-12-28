@@ -85,10 +85,12 @@ def test_three_and_four_of_a_kind_sum_dice_of_same_face(category, dice, expected
         ("Small straight", [1, 1, 1, 1, 1], 0),
         ("Small straight", [2, 3, 4, 5, 6], 0),
         ("Small straight", [1, 2, 6, 4, 5], 0),
+        ("Small straight", [4, 4, 3, 2, 1], 0),
         ("Large straight", [1, 2, 3, 4, 5], 0),
         ("Large straight", [2, 3, 4, 5, 6], 20),
         ("Large straight", [6, 3, 5, 2, 4], 20),
         ("Large straight", [1, 2, 3, 4, 4], 0),
+        ("Large straight", [2, 3, 4, 5, 5], 0),
         ("Large straight", [6, 6, 6, 6, 6], 0),
     ],
 )
