@@ -3,32 +3,37 @@ import random
 from yatzy.scoring import cats, score
 
 
+# duplicates, d, h, r
 class Game:
     def __init__(self, scorecard=None):
-        self.d = [0, 0, 0, 0, 0]
-        self.h = [False, False, False, False, False]
-        self.r = 3
+        self.start_round()
         self.sc = dict(scorecard or {})
         self.turn = 1
         self.msg = ""
 
     def new_game(self):
-        self.d = [0, 0, 0, 0, 0]
-        self.h = [False, False, False, False, False]
-        self.r = 3
+        self.start_round()
         self.sc = {}
         self.turn = 1
         self.msg = "A new game. Press space to roll the dice."
 
-    def roll(self):
+    def start_round(
+        self,
+    ):
+        self.d = [0, 0, 0, 0, 0]
+        self.h = [False, False, False, False, False]
+        self.r = 3
+
+    def roll(self, rng=random):
+        if self.turn > 15:
+            self.msg = "The game is over. Press n for a new game."
+            return
         if self.r == 0:
             self.msg = "No rolls left: choose a category and press enter."
             return
-        if self.turn > 15:  # check that
-            return
         for i in range(5):
             if not self.h[i]:
-                self.d[i] = random.randint(1, 6)
+                self.d[i] = rng.randint(1, 6)
         self.r = self.r - 1
         if self.r == 0:
             self.msg = "Choose a category and press enter."
@@ -41,6 +46,8 @@ class Game:
             self.msg = "Roll the dice first."
         elif self.r == 0:
             self.msg = "No rolls left: choose a category."
+        elif i < 0 or i >= len(self.h):
+            self.msg = "Choose a die from 1 to 5."
         else:
             self.h[i] = not self.h[i]
             self.msg = ""
@@ -66,9 +73,7 @@ class Game:
             self.msg = c + ": " + str(p) + " points."
         # new turn
         self.turn = self.turn + 1
-        self.r = 3
-        self.h = [False, False, False, False, False]
-        self.d = [0, 0, 0, 0, 0]
+        self.start_round()
         return True
 
     def totals(self):
