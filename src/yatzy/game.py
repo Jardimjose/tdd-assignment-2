@@ -74,7 +74,7 @@ class Game:
     def totals(self):
         u = 0
         for x in cats[:6]:
-            u = u + self.sc[x]
+            u = u + self.sc.get(x, 0)
         tot = 0
         for x in self.sc:
             tot = tot + self.sc[x]
