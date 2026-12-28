@@ -38,7 +38,7 @@ def test_first_roll_shows_the_dice(play):
 def test_possible_column_after_a_roll(play):
     screen = play([1, 1, 4, 4, 4], roll())
 
-    expected_one_pair = "2"  # Known Bug: normal behaviour should be 8
+    expected_one_pair = "8"
     expected_two_pairs = "10"
     expected_three_of_a_kind = "12"
     expected_full_house = "14"
@@ -157,35 +157,11 @@ def test_a_roll_scored_as_chance(play):
         ([4, 3, 3, 1, 3], "Sixes", 0),
         ([4, 3, 3, 1, 3], "One pair", 6),
         ([5, 4, 3, 2, 1], "One pair", 0),
-        pytest.param(
-            [
-                2,
-                2,
-                5,
-                5,
-                1,
-            ],
-            "One pair",
-            10,
-            marks=pytest.mark.xfail(strict=True, reason="returns 4, correct is 10"),
-        ),
+        ([2, 2, 5, 5, 1], "One pair", 10),
         ([2, 2, 5, 5, 1], "Two pairs", 14),
         ([1, 1, 2, 4, 6], "Two pairs", 0),
         ([2, 2, 5, 5, 5], "Two pairs", 14),
-        pytest.param(
-            [
-                5,
-                5,
-                5,
-                5,
-                1,
-            ],
-            "Two pairs",
-            0,
-            marks=pytest.mark.xfail(
-                strict=True, reason="four of a kind counts as two pairs: 20, not 0"
-            ),
-        ),
+        ([5, 5, 5, 5, 1], "Two pairs", 0),
         ([2, 5, 5, 5, 3], "Three of a kind", 15),
         ([2, 3, 6, 6, 1], "Three of a kind", 0),
         ([4, 4, 4, 4, 5], "Three of a kind", 12),
@@ -202,11 +178,10 @@ def test_a_roll_scored_as_chance(play):
         ([1, 1, 1, 1, 1], "Yatzy", 50),
         ([6, 1, 6, 1, 1], "Full house", 15),
         ([2, 3, 4, 5, 6], "Full house", 0),
-        pytest.param(
+        (
             [5, 5, 5, 5, 5],
             "Full house",
             0,
-            marks=pytest.mark.xfail(strict=True, reason="returns 25, expected 0"),
         ),
         ([4, 3, 3, 1, 3], "Chance", 14),
     ],
