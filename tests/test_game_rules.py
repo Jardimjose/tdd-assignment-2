@@ -23,7 +23,7 @@ from yatzy.scoring import cats
 #   [x] A game can start from a given scorecard
 #   [x] The upper sum adds the six upper categories
 #   [ ] An upper sum of exactly 63 gives the bonus (bug)
-#   [ ] An upper sum of 62 gives no bonus
+#   [X] An upper sum of 62 gives no bonus
 
 
 # Scoring a category
@@ -194,4 +194,18 @@ def test_an_upper_sum_of_exactly_63_gives_the_bonus():
 
 
 def test_an_upper_sum_of_62_gives_no_bonus():
-    pytest.skip("not written yet")
+    """An upper sum just below 63 gives no bonus."""
+    scorecard = {
+        "Ones": 2,
+        "Twos": 6,
+        "Threes": 9,
+        "Fours": 12,
+        "Fives": 15,
+        "Sixes": 18,
+    }
+    game = Game(scorecard)
+
+    total, upper, bonus = game.totals()
+
+    assert bonus is False
+    assert total == 62
