@@ -146,7 +146,13 @@ class YatzyApp(App):
     def on_data_table_row_selected(self, event):
         self.action_score()
 
-    def show(self):  # noqa: C901
+    def show(self):
+        self.display_dice()
+        self.display_scorecard()
+        self.display_round()
+        self.query_one("#status", Static).update(self.game.msg)
+
+    def display_dice(self):
         for i in range(5):
             w = self.query_one("#die" + str(i), Static)
             txt = Text()
@@ -166,31 +172,8 @@ class YatzyApp(App):
                 txt.append("     " + str(i + 1) + "     ", style="grey50")
             w.update(txt)
             w.set_class(self.game.h[i], "held")
-        t = self.query_one(DataTable)
-        u = 0
-        tot = 0
-        for c in cats:
-            if c in self.game.sc:
-                t.update_cell(c, "score", Text(str(self.game.sc[c]), style="bold"))
-                t.update_cell(c, "possible", "")
-                tot = tot + self.game.sc[c]
-                if c in cats[:6]:
-                    u = u + self.game.sc[c]
-            else:
-                t.update_cell(c, "score", "")
-                p = self.game.possible_score(c)
-                if p is not None:
-                    t.update_cell(c, "possible", Text(str(p), style="green" if p > 0 else "grey50"))
-                else:
-                    t.update_cell(c, "possible", "")
-        t.update_cell("Sum", "score", Text(str(u), style="bold"))
-        t.update_cell("Sum", "possible", Text(str(u) + "/63", style="grey50"))
-        if u > 63:
-            t.update_cell("Bonus", "score", Text("50", style="bold green"))
-            tot = tot + 50
-        else:
-            t.update_cell("Bonus", "score", "")
-        t.update_cell("Total", "score", Text(str(tot), style="bold yellow"))
+
+    def display_round(self):
         if self.game.turn > 15:
             info = "Game over"
         else:
@@ -202,4 +185,25 @@ class YatzyApp(App):
                 + "○ " * (3 - self.game.r)
             )
         self.query_one("#info", Static).update(info)
-        self.query_one("#status", Static).update(self.game.msg)
+
+    def display_scorecard(self):
+        t = self.query_one(DataTable)
+        tot, u, bonus = self.game.totals()
+        for c in cats:
+            if c in self.game.sc:
+                t.update_cell(c, "score", Text(str(self.game.sc[c]), style="bold"))
+                t.update_cell(c, "possible", "")
+            else:
+                t.update_cell(c, "score", "")
+                p = self.game.possible_score(c)
+                if p is not None:
+                    t.update_cell(c, "possible", Text(str(p), style="green" if p > 0 else "grey50"))
+                else:
+                    t.update_cell(c, "possible", "")
+        t.update_cell("Sum", "score", Text(str(u), style="bold"))
+        t.update_cell("Sum", "possible", Text(str(u) + "/63", style="grey50"))
+        if bonus:
+            t.update_cell("Bonus", "score", Text("50", style="bold green"))
+        else:
+            t.update_cell("Bonus", "score", "")
+        t.update_cell("Total", "score", Text(str(tot), style="bold yellow"))
