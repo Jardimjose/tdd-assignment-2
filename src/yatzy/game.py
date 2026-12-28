@@ -4,11 +4,11 @@ from yatzy.scoring import cats, score
 
 
 class Game:
-    def __init__(self):
+    def __init__(self, scorecard=None):
         self.d = [0, 0, 0, 0, 0]
         self.h = [False, False, False, False, False]
         self.r = 3
-        self.sc = {}
+        self.sc = dict(scorecard or {})
         self.turn = 1
         self.msg = ""
 
