@@ -17,6 +17,9 @@ cats = [
     "Yatzy",
 ]
 
+bonus_limit = 63
+bonus = 50
+
 
 def score(category, dice):  # noqa: C901
     # count the dice
@@ -82,6 +85,6 @@ def score(category, dice):  # noqa: C901
 
 
 def upper_section_bonus(total):
-    if total >= 63:
-        return 50
+    if total >= bonus_limit:
+        return bonus
     return 0
