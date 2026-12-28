@@ -174,8 +174,23 @@ def test_the_upper_sum_adds_the_six_upper_categories():
     assert upper == 21
 
 
+@pytest.mark.xfail(strict=True, reason="bug: an upper sum of exactly 63 gives no bonus")
 def test_an_upper_sum_of_exactly_63_gives_the_bonus():
-    pytest.skip("not written yet")
+    """An upper sum of exactly 63 gives the bonus of 50."""
+    scorecard = {
+        "Ones": 3,
+        "Twos": 6,
+        "Threes": 9,
+        "Fours": 12,
+        "Fives": 15,
+        "Sixes": 18,
+    }
+    game = Game(scorecard)
+
+    total, upper, bonus = game.totals()
+
+    assert bonus is True
+    assert total == 113
 
 
 def test_an_upper_sum_of_62_gives_no_bonus():
